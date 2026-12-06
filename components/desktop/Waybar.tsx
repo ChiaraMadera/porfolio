@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "motion/react";
 import { profile } from "@/data/profile";
 import { WORKSPACE_IDS, workspaces, type WorkspaceId } from "@/data/workspaces";
 import { LogoMark } from "./LogoMark";
@@ -48,15 +49,22 @@ export function Waybar({
               title={`${w.label} (tecla ${w.id})`}
               aria-label={`${w.label} (tecla ${w.id})`}
               aria-current={isActive ? "page" : undefined}
-              className={`hidden h-7 min-w-7 shrink-0 items-center justify-center gap-1.5 rounded-md px-2 transition-colors sm:px-2.5 md:flex ${
+              className={`relative hidden h-7 min-w-7 shrink-0 items-center justify-center gap-1.5 rounded-md px-2 transition-colors sm:px-2.5 md:flex ${
                 isActive
-                  ? "bg-[var(--accent)] font-semibold text-[var(--bg)]"
+                  ? "font-semibold text-[var(--bg)]"
                   : "text-[var(--fg)] hover:bg-[var(--border)]"
               }`}
             >
-              <span>{w.id}</span>
+              {isActive && (
+                <motion.span
+                  layoutId="waybar-active"
+                  transition={{ type: "spring", stiffness: 520, damping: 38 }}
+                  className="absolute inset-0 rounded-md bg-[var(--accent)]"
+                />
+              )}
+              <span className="relative z-10">{w.id}</span>
               <span
-                className={`hidden lg:inline ${
+                className={`relative z-10 hidden lg:inline ${
                   isActive ? "text-[var(--bg)]" : "text-[var(--muted)]"
                 }`}
               >
@@ -71,16 +79,18 @@ export function Waybar({
         </span>
       </nav>
 
-      <button
-        type="button"
-        onClick={() => onSelect(WORKSPACE_IDS.CONTACT)}
-        aria-label={`${profile.status} — ir a Contacto`}
-        title={`${profile.status} — ir a Contacto`}
-        className="flex shrink-0 items-center gap-1.5 text-[var(--green)] transition-opacity hover:opacity-80"
-      >
-        <span aria-hidden="true">●</span>
-        <span>{profile.status}</span>
-      </button>
+      {active !== WORKSPACE_IDS.CONTACT && (
+        <button
+          type="button"
+          onClick={() => onSelect(WORKSPACE_IDS.CONTACT)}
+          aria-label={`${profile.status} — ir a Contacto`}
+          title={`${profile.status} — ir a Contacto`}
+          className="flex shrink-0 items-center gap-1.5 text-[var(--green)] transition-opacity hover:opacity-80"
+        >
+          <span aria-hidden="true">●</span>
+          <span>{profile.status}</span>
+        </button>
+      )}
     </header>
   );
 }

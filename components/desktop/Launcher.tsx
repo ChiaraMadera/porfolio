@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { motion } from "motion/react";
 import { WORKSPACE_IDS, workspaces, type WorkspaceId } from "@/data/workspaces";
 import { hackathon, projects } from "@/data/projects";
 import { profile } from "@/data/profile";
@@ -117,14 +118,22 @@ export function Launcher({ onClose, goTo }: LauncherProps) {
   }
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/55 px-4 pt-[15vh]"
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.14 }}
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 px-4 pt-[15vh]"
       onClick={onClose}
     >
-      <div
+      <motion.div
         role="dialog"
         aria-modal="true"
         aria-label="Buscador"
+        initial={{ opacity: 0, scale: 0.97, y: -6 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.97, y: -4 }}
+        transition={{ duration: 0.14, ease: "easeOut" }}
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleDialogKeyDown}
         className="w-full max-w-[560px] overflow-hidden rounded-xl border-2 border-[var(--accent)] bg-[var(--bg)] font-mono text-sm text-[var(--fg)] shadow-2xl"
@@ -194,7 +203,7 @@ export function Launcher({ onClose, goTo }: LauncherProps) {
             Sin resultados. Probá con &quot;proyectos&quot; o &quot;cv&quot;.
           </p>
         )}
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }

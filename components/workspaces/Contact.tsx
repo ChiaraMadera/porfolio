@@ -1,29 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Check, Copy, Download, FileDown, Mail } from "lucide-react";
 import { Window } from "@/components/desktop/Window";
 import { profile } from "@/data/profile";
 
 const cardStyle =
-  "flex items-center gap-3.5 rounded-lg border border-[var(--border)] bg-[var(--wall)]/70 px-4 py-4 text-[var(--fg)] transition-colors hover:border-[var(--accent)]";
-
-function MailIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-5 w-5 shrink-0 text-[var(--accent)]"
-    >
-      <rect width="20" height="16" x="2" y="4" rx="2" />
-      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-    </svg>
-  );
-}
+  "glass-card flex items-center gap-3.5 rounded-lg border border-[var(--border)] px-4 py-4 text-[var(--fg)] transition-colors hover:border-[var(--accent)]";
 
 function GitHubIcon() {
   return (
@@ -47,26 +30,6 @@ function LinkedInIcon() {
       className="h-5 w-5 shrink-0 text-[var(--accent)]"
     >
       <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
-    </svg>
-  );
-}
-
-function FileIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-5 w-5 shrink-0 text-[var(--accent)]"
-    >
-      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-      <path d="M12 18v-6" />
-      <path d="m9 15 3 3 3-3" />
     </svg>
   );
 }
@@ -125,7 +88,10 @@ export function Contact() {
                 title="Email"
                 className="flex min-w-0 flex-1 items-center gap-3.5"
               >
-                <MailIcon />
+                <Mail
+                  aria-hidden="true"
+                  className="h-5 w-5 shrink-0 text-[var(--accent)]"
+                />
                 <span className="truncate text-sm text-[var(--fg)]">
                   {profile.links.email}
                 </span>
@@ -135,13 +101,23 @@ export function Contact() {
                 onClick={handleCopyEmail}
                 aria-label="Copiar dirección de email"
                 aria-live="polite"
-                className={`h-7 shrink-0 rounded border px-2 text-xs transition-colors ${
+                className={`inline-flex h-7 shrink-0 items-center gap-1 rounded border px-2 text-xs transition-colors ${
                   copied
                     ? "border-[var(--green)] text-[var(--green)]"
                     : "border-[var(--border)] text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--fg)]"
                 }`}
               >
-                {copied ? "✓ copiado" : "copiar"}
+                {copied ? (
+                  <>
+                    <Check aria-hidden="true" className="h-3.5 w-3.5" />
+                    <span>copiado</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy aria-hidden="true" className="h-3.5 w-3.5" />
+                    <span>copiar</span>
+                  </>
+                )}
               </button>
             </li>
 
@@ -156,9 +132,10 @@ export function Contact() {
               >
                 <LinkedInIcon />
                 <span className="text-sm text-[var(--fg)]">LinkedIn</span>
-                <span aria-hidden="true" className="ml-auto text-[var(--muted)]">
-                  ↗
-                </span>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="ml-auto h-4 w-4 text-[var(--muted)]"
+                />
               </a>
             </li>
 
@@ -175,9 +152,10 @@ export function Contact() {
                 <span className="truncate text-sm text-[var(--fg)]">
                   {profile.links.githubHandle}
                 </span>
-                <span aria-hidden="true" className="ml-auto text-[var(--muted)]">
-                  ↗
-                </span>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="ml-auto h-4 w-4 text-[var(--muted)]"
+                />
               </a>
             </li>
 
@@ -189,13 +167,17 @@ export function Contact() {
                 title="Descargar CV"
                 className={cardStyle}
               >
-                <FileIcon />
+                <FileDown
+                  aria-hidden="true"
+                  className="h-5 w-5 shrink-0 text-[var(--accent)]"
+                />
                 <span className="text-sm text-[var(--fg)]">
                   Chiara_Madera.pdf
                 </span>
-                <span aria-hidden="true" className="ml-auto text-[var(--muted)]">
-                  ↓
-                </span>
+                <Download
+                  aria-hidden="true"
+                  className="ml-auto h-4 w-4 text-[var(--muted)]"
+                />
               </a>
             </li>
           </ul>

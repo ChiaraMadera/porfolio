@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState, useSyncExternalStore, type ComponentType } from "react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { Waybar } from "./Waybar";
 import { Launcher } from "./Launcher";
 import { Footer } from "./Footer";
@@ -71,39 +72,46 @@ export function Desktop() {
   const View = WORKSPACE_VIEWS[active];
 
   return (
-    <div className="desktop-wall flex min-h-screen flex-col font-mono text-sm leading-relaxed text-[var(--fg)]">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-2 focus:z-50 focus:rounded-md focus:bg-[var(--accent)] focus:px-3 focus:py-1.5 focus:font-bold focus:text-[var(--bg)]"
-      >
-        Saltar al contenido
-      </a>
+    <MotionConfig reducedMotion="user">
+      <div className="desktop-wall flex min-h-screen flex-col font-mono text-sm leading-relaxed text-[var(--fg)]">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-2 focus:z-50 focus:rounded-md focus:bg-[var(--accent)] focus:px-3 focus:py-1.5 focus:font-bold focus:text-[var(--bg)]"
+        >
+          Saltar al contenido
+        </a>
 
-      <Waybar
-        active={active}
-        onSelect={goTo}
-        onOpenLauncher={openLauncher}
-      />
+        <Waybar
+          active={active}
+          onSelect={goTo}
+          onOpenLauncher={openLauncher}
+        />
 
-      {/* El mosaico: en pantallas chicas las ventanas se apilan solas */}
-      <main
-        id="main-content"
-        key={active}
-        className="flex flex-1 flex-wrap content-stretch gap-2.5 p-2.5 pb-24 md:pb-2.5"
-      >
-        <View goTo={goTo} />
-      </main>
+        {/* El mosaico: en pantallas chicas las ventanas se apilan solas */}
+        <motion.main
+          id="main-content"
+          key={active}
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.16, ease: "easeOut" }}
+          className="flex flex-1 flex-wrap content-stretch gap-2.5 p-2.5 pb-24 md:pb-2.5"
+        >
+          <View goTo={goTo} />
+        </motion.main>
 
-      <Footer />
+        <Footer />
 
-      <MobileDock
-        active={active}
-        onSelect={goTo}
-        onOpenLauncher={openLauncher}
-      />
+        <MobileDock
+          active={active}
+          onSelect={goTo}
+          onOpenLauncher={openLauncher}
+        />
 
-      {/* Se monta solo cuando está abierto, así arranca vacío cada vez */}
-      {launcherOpen && <Launcher onClose={closeLauncher} goTo={goTo} />}
-    </div>
+        {/* Se monta solo cuando está abierto, así arranca vacío cada vez */}
+        <AnimatePresence>
+          {launcherOpen && <Launcher onClose={closeLauncher} goTo={goTo} />}
+        </AnimatePresence>
+      </div>
+    </MotionConfig>
   );
 }

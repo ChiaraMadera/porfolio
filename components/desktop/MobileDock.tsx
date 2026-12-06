@@ -1,6 +1,8 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { ComponentType } from "react";
+import { motion } from "motion/react";
+import { Folder, GraduationCap, Layers, Send, User } from "lucide-react";
 import { WORKSPACE_IDS, workspaces, type WorkspaceId } from "@/data/workspaces";
 import { LogoMark } from "./LogoMark";
 
@@ -10,84 +12,12 @@ type MobileDockProps = {
   onOpenLauncher?: () => void;
 };
 
-const iconClass = "h-5 w-5";
-
-const WORKSPACE_ICONS: Record<WorkspaceId, ReactNode> = {
-  [WORKSPACE_IDS.ABOUT]: (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={iconClass}
-    >
-      <circle cx="12" cy="8" r="4" />
-      <path d="M4 20a8 8 0 0 1 16 0" />
-    </svg>
-  ),
-  [WORKSPACE_IDS.STACK]: (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={iconClass}
-    >
-      <path d="m12 2 9 5-9 5-9-5 9-5Z" />
-      <path d="m3 12 9 5 9-5" />
-      <path d="m3 17 9 5 9-5" />
-    </svg>
-  ),
-  [WORKSPACE_IDS.PROJECTS]: (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={iconClass}
-    >
-      <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />
-    </svg>
-  ),
-  [WORKSPACE_IDS.EDUCATION]: (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={iconClass}
-    >
-      <path d="m22 10-10-5L2 10l10 5 10-5Z" />
-      <path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" />
-    </svg>
-  ),
-  [WORKSPACE_IDS.CONTACT]: (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={iconClass}
-    >
-      <path d="m22 2-7 20-4-9-9-4Z" />
-      <path d="M22 2 11 13" />
-    </svg>
-  ),
+const WORKSPACE_ICONS: Record<WorkspaceId, ComponentType<{ className?: string }>> = {
+  [WORKSPACE_IDS.ABOUT]: User,
+  [WORKSPACE_IDS.STACK]: Layers,
+  [WORKSPACE_IDS.PROJECTS]: Folder,
+  [WORKSPACE_IDS.EDUCATION]: GraduationCap,
+  [WORKSPACE_IDS.CONTACT]: Send,
 };
 
 export function MobileDock({
@@ -121,6 +51,7 @@ export function MobileDock({
 
         {workspaces.map((w) => {
           const isActive = w.id === active;
+          const Icon = WORKSPACE_ICONS[w.id];
           return (
             <button
               key={w.id}
@@ -129,13 +60,20 @@ export function MobileDock({
               aria-label={w.label}
               aria-current={isActive ? "page" : undefined}
               title={w.label}
-              className={`flex h-11 w-11 items-center justify-center rounded-full transition-colors sm:w-12 ${
+              className={`relative flex h-11 w-11 items-center justify-center rounded-full transition-colors sm:w-12 ${
                 isActive
-                  ? "bg-[var(--accent)] text-[var(--bg)]"
+                  ? "text-[var(--bg)]"
                   : "text-[var(--muted)] hover:bg-white/10 hover:text-[var(--fg)]"
               }`}
             >
-              {WORKSPACE_ICONS[w.id]}
+              {isActive && (
+                <motion.span
+                  layoutId="mobile-dock-active"
+                  transition={{ type: "spring", stiffness: 520, damping: 38 }}
+                  className="absolute inset-0 rounded-full bg-[var(--accent)]"
+                />
+              )}
+              <Icon className="relative z-10 h-5 w-5" />
             </button>
           );
         })}

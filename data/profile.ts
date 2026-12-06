@@ -10,8 +10,8 @@ export const profile = {
   languages: "Español (nativo) · Inglés (básico)",
   wm: "Hyprland",
   /** Foto cuadrada en /public, idealmente de 400 × 400 px o más */
-  photo: "/me.jpg",
-  degree: "Téc. en Desarrollo de Software (UPC)",
+  photo: "/me-studio.jpg",
+  degree: "Téc. en Desarrollo de Software · Universidad Provincial de Córdoba (UPC)",
   mainStack: "Java · Spring Boot · PostgreSQL",
   about: [
     "Disfruto armar lo que pasa atrás de la pantalla: APIs bien pensadas, datos prolijos y código que se pueda probar y mantener.",

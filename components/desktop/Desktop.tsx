@@ -87,14 +87,17 @@ export function Desktop() {
           onOpenLauncher={openLauncher}
         />
 
-        {/* El mosaico: en pantallas chicas las ventanas se apilan solas */}
+        {/* El mosaico: en pantallas chicas las ventanas se apilan desde arriba */}
+        <div role="status" aria-live="polite" className="sr-only">
+          Sección actual: {getWorkspaceById(active).label}
+        </div>
         <motion.main
           id="main-content"
           key={active}
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.16, ease: "easeOut" }}
-          className="flex flex-1 flex-wrap content-stretch gap-2.5 p-2.5 pb-24 md:pb-2.5"
+          className="flex flex-1 flex-wrap content-start gap-2.5 p-2.5 pb-[calc(6rem+env(safe-area-inset-bottom))] md:content-stretch md:pb-2.5"
         >
           <View goTo={goTo} />
         </motion.main>

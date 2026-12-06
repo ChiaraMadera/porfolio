@@ -19,13 +19,13 @@ export function Stack() {
       <Window
         title="~/stack/principal"
         active
-        className="flex flex-[3_1_480px] flex-col"
+        className="flex min-w-0 flex-[3_1_300px] flex-col md:flex-[3_1_480px]"
       >
-        <ul className="flex flex-1 flex-col justify-center divide-y divide-[var(--border)]">
+        <ul className="flex flex-col divide-y divide-[var(--border)] py-1 sm:py-2">
           {coreStack.map((tech) => (
             <li
               key={tech.name}
-              className="flex items-center gap-5 py-6 first:pt-2 last:pb-2"
+              className="flex items-center gap-4 py-5 first:pt-2 last:pb-2 sm:gap-5 sm:py-6"
             >
               <Image
                 src={tech.icon}
@@ -39,7 +39,7 @@ export function Stack() {
                   {tech.name}
                 </p>
                 {tech.detail && (
-                  <p className="mt-1 text-xs text-[var(--muted)] sm:text-sm">
+                  <p className="mt-1 font-sans text-sm text-[var(--muted)]">
                     {tech.detail}
                   </p>
                 )}
@@ -49,16 +49,19 @@ export function Stack() {
         </ul>
       </Window>
 
-      <Window title="~/stack/también" className="flex flex-[2_1_340px] flex-col">
-        <div className="grid flex-1 grid-cols-3 content-center gap-x-3 gap-y-6 pb-5 pt-2">
+      <Window
+        title="~/stack/también"
+        className="flex min-w-0 flex-[2_1_280px] flex-col md:flex-[2_1_340px]"
+      >
+        <div className="grid grid-cols-3 gap-x-3 gap-y-6 pb-5 pt-2 md:flex-1 md:content-start">
           {moreStack.map((tech) => (
-            <TechIcon key={tech.name} tech={tech} size={48} />
+            <TechIcon key={tech.name} tech={tech} size={44} />
           ))}
         </div>
-        <p className="mt-auto flex items-center gap-2.5 border-t border-[var(--border)] pt-3.5 text-[13px]">
+        <p className="mt-auto flex flex-wrap items-center gap-2.5 border-t border-[var(--border)] pt-3.5 text-[13px]">
           <span className="text-[var(--yellow)]">aprendiendo →</span>
           <Image src={learning.tech.icon} alt="" width={28} height={28} />
-          <span className="text-[var(--muted)]">
+          <span className="font-sans text-[var(--muted)]">
             {learning.tech.name} — {learning.note}
           </span>
         </p>

@@ -229,17 +229,23 @@ export function Projects({ goTo }: WorkspaceProps) {
       <Window
         title={`~/proyectos/${featured.slug}`}
         active
-        className="flex flex-[3_1_520px] flex-col gap-3"
+        className="flex min-w-0 flex-[3_1_300px] flex-col gap-3 md:flex-[3_1_520px]"
       >
         <Preview project={featured} />
         <ProjectHeader project={featured} big />
-        <p>{featured.description}</p>
+        <p className="font-sans text-[15px] leading-relaxed">
+          {featured.description}
+        </p>
         {featured.details && featured.details.length > 0 && (
-          <dl className="flex flex-col gap-1.5 border-t border-[var(--border)] pt-3 text-[13px]">
+          <dl className="flex flex-col gap-1.5 border-t border-[var(--border)] pt-3 text-sm">
             {featured.details.map((item) => (
               <div key={item.label} className="flex flex-wrap gap-x-2">
-                <dt className="text-[var(--accent)]">{item.label}:</dt>
-                <dd className="flex-1 text-[var(--fg)]">{item.text}</dd>
+                <dt className="shrink-0 font-mono text-xs leading-6 text-[var(--accent)]">
+                  {item.label}:
+                </dt>
+                <dd className="min-w-0 flex-1 font-sans text-[var(--fg)]">
+                  {item.text}
+                </dd>
               </div>
             ))}
           </dl>
@@ -247,7 +253,7 @@ export function Projects({ goTo }: WorkspaceProps) {
         <ProjectFooter project={featured} />
       </Window>
 
-      <div className="flex min-w-0 flex-[2_1_360px] flex-col gap-2.5">
+      <div className="flex min-w-0 flex-[2_1_280px] flex-col gap-2.5 md:flex-[2_1_360px]">
         {others.map((project) => (
           <Window
             key={project.slug}
@@ -258,7 +264,9 @@ export function Projects({ goTo }: WorkspaceProps) {
               project={project}
               onFocus={() => focusProject(project.slug)}
             />
-            <p>{project.description}</p>
+            <p className="font-sans text-sm text-[var(--fg)]">
+              {project.description}
+            </p>
             <Thumbnail
               project={project}
               onFocus={() => focusProject(project.slug)}

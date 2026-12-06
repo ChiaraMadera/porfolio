@@ -67,14 +67,14 @@ export function Contact() {
       <Window
         title="ls ~/contacto"
         active
-        className="flex flex-[3_1_480px] flex-col"
+        className="flex min-w-0 flex-[3_1_300px] flex-col md:flex-[3_1_480px]"
       >
-        <div className="flex flex-1 flex-col justify-center gap-6 py-2">
+        <div className="flex flex-col gap-6 py-2 sm:py-4">
           <div>
             <h1 className="text-3xl font-semibold text-[var(--fg)] sm:text-4xl">
               ¿Hablamos?
             </h1>
-            <p className="mt-2 text-sm text-[var(--muted)] sm:text-base">
+            <p className="mt-2 font-sans text-[15px] leading-relaxed text-[var(--muted)]">
               Si tenés una propuesta, una consulta o querés charlar sobre un
               proyecto, escribime por el canal que prefieras.
             </p>
@@ -186,9 +186,9 @@ export function Contact() {
 
       <Window
         title="cat disponibilidad.txt"
-        className="flex flex-[2_1_300px] flex-col"
+        className="flex min-w-0 flex-[2_1_280px] flex-col md:flex-[2_1_300px]"
       >
-        <dl className="flex flex-1 flex-col justify-center gap-4 py-2 text-sm">
+        <dl className="flex flex-col gap-4 py-2 text-sm sm:py-4">
           {availability.map((item) => (
             <div
               key={item.label}

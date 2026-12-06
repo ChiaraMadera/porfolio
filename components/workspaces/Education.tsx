@@ -8,21 +8,21 @@ export function Education() {
       <Window
         title="cat formacion.txt"
         active
-        className="flex flex-[3_1_520px] flex-col"
+        className="flex min-w-0 flex-[3_1_300px] flex-col md:flex-[3_1_520px]"
       >
-        <ul className="flex flex-1 flex-col justify-center gap-6 px-2 py-6 sm:px-4">
+        <ul className="flex flex-col gap-6 py-2 sm:py-4">
           {formal.map((item) => (
             <li
               key={item.title}
-              className="border-l-4 border-[var(--accent)] pl-6"
+              className="border-l-4 border-[var(--accent)] pl-5 sm:pl-6"
             >
               <p className="text-sm font-semibold tracking-wide text-[var(--accent)] sm:text-base">
                 {item.year}
               </p>
-              <h2 className="mt-2 text-3xl font-semibold leading-tight text-[var(--fg)] sm:text-4xl">
+              <h2 className="mt-2 text-2xl font-semibold leading-tight text-[var(--fg)] sm:text-4xl">
                 {item.title}
               </h2>
-              <p className="mt-3 text-base text-[var(--muted)] sm:text-lg">
+              <p className="mt-3 font-sans text-base text-[var(--muted)] sm:text-lg">
                 {item.place}
                 {item.location ? ` · ${item.location}` : ""}
               </p>
@@ -33,9 +33,9 @@ export function Education() {
 
       <Window
         title="ls ~/cursos"
-        className="flex flex-[2_1_340px] flex-col"
+        className="flex min-w-0 flex-[2_1_280px] flex-col md:flex-[2_1_340px]"
       >
-        <ul className="flex flex-1 flex-col justify-center gap-2.5 py-2">
+        <ul className="flex flex-col gap-2.5 py-2 sm:py-4">
           {courses.map((course) => {
             const isDone = course.status === "done";
             return (

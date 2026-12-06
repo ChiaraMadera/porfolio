@@ -20,19 +20,19 @@ export function About({ goTo }: WorkspaceProps) {
       <Window
         title="fastfetch"
         active
-        className="flex flex-[3_1_520px] flex-col"
+        className="flex min-w-0 flex-[3_1_300px] flex-col md:flex-[3_1_520px]"
       >
-        <div className="flex flex-1 flex-wrap items-center justify-center gap-8 py-4 sm:gap-10">
+        <div className="flex flex-wrap items-start gap-6 py-2 sm:gap-8 sm:py-4">
           <Image
             src={profile.photo}
             alt={`Foto de ${profile.name}`}
-            width={240}
-            height={240}
+            width={220}
+            height={220}
             preload
-            className="aspect-square w-[200px] rounded-lg border-2 border-[var(--accent)] object-cover sm:w-[240px]"
+            className="aspect-square w-[160px] shrink-0 rounded-lg border-2 border-[var(--accent)] object-cover sm:w-[220px]"
           />
 
-          <div className="min-w-0 max-w-full">
+          <div className="min-w-0 flex-1 basis-[240px]">
             <h1 className="text-2xl font-semibold text-[var(--accent)] sm:text-3xl">
               {profile.name}
             </h1>
@@ -42,11 +42,11 @@ export function About({ goTo }: WorkspaceProps) {
             >
               ───────────────────────────────
             </p>
-            <dl className="space-y-1 text-sm sm:text-base">
+            <dl className="space-y-1.5 text-sm sm:text-[15px]">
               {INFO.map(([key, value]) => (
                 <div key={key} className="flex flex-wrap gap-x-2">
-                  <dt className="text-[var(--accent)]">{key}:</dt>
-                  <dd>{value}</dd>
+                  <dt className="shrink-0 text-[var(--accent)]">{key}:</dt>
+                  <dd className="min-w-0 break-words">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -63,28 +63,33 @@ export function About({ goTo }: WorkspaceProps) {
         </div>
       </Window>
 
-      <Window title="nvim ~/sobre-mi.md" className="flex-[2_1_360px]">
-        <h2 className="mb-3 text-lg text-[var(--blue)]"># Cómo trabajo</h2>
-        {profile.about.map((line) => (
-          <p key={line} className="mb-3">
-            {line}
-          </p>
-        ))}
-        <div className="mt-5 flex flex-wrap gap-2.5">
-          <button
-            type="button"
-            onClick={() => goTo(WORKSPACE_IDS.PROJECTS)}
-            className="min-h-11 rounded-lg bg-[var(--accent)] px-[18px] font-bold text-[var(--bg)]"
-          >
-            Ver proyectos →
-          </button>
-          <a
-            href={profile.links.cv}
-            download
-            className="inline-flex min-h-11 items-center rounded-lg border border-[var(--border)] px-[18px] hover:border-[var(--accent)]"
-          >
-            Descargar CV
-          </a>
+      <Window
+        title="nvim ~/sobre-mi.md"
+        className="min-w-0 flex-[2_1_280px] md:flex-[2_1_360px]"
+      >
+        <div className="py-2 sm:py-4">
+          <h2 className="mb-3 text-lg text-[var(--blue)]"># Cómo trabajo</h2>
+          {profile.about.map((line) => (
+            <p key={line} className="mb-3 font-sans text-[15px] leading-relaxed text-[var(--fg)]">
+              {line}
+            </p>
+          ))}
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            <button
+              type="button"
+              onClick={() => goTo(WORKSPACE_IDS.PROJECTS)}
+              className="min-h-11 rounded-lg bg-[var(--accent)] px-[18px] font-bold text-[var(--bg)]"
+            >
+              Ver proyectos →
+            </button>
+            <a
+              href={profile.links.cv}
+              download
+              className="inline-flex min-h-11 items-center rounded-lg border border-[var(--border)] px-[18px] hover:border-[var(--accent)]"
+            >
+              Descargar CV
+            </a>
+          </div>
         </div>
       </Window>
     </>

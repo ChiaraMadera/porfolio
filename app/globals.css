@@ -1,26 +1,108 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Vantablack suavizado (obsidiana + acento y colores semánticos limpios) */
+:root {
+  --wall: #070709;
+  --bg: #111114;
+  --surface: rgba(17, 17, 20, 0.76);
+  --surface-bar: rgba(12, 12, 15, 0.82);
+  --fg: #ededf0;
+  --muted: #8b8b96;
+  --border: #25252b;
+  --accent: #7aa2f7;
+  --blue: #93c5fd;
+  --green: #4ade80;
+  --yellow: #fbbf24;
+}
+
+/* Fondo negro puro con luz neutra sutil + grilla fina para que se note el cristal */
+.desktop-wall {
+  background-color: var(--wall);
+  background-image:
+    radial-gradient(55% 45% at 18% 12%, rgba(255, 255, 255, 0.09), transparent 65%),
+    radial-gradient(48% 44% at 84% 86%, rgba(255, 255, 255, 0.06), transparent 65%),
+    radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: auto, auto, 24px 24px;
+}
+
+/* Superficie de vidrio negro neutro para todas las ventanas, tarjetas y barras */
+.wm-window {
+  background-color: rgba(10, 10, 12, 0.42);
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.015) 45%,
+    rgba(0, 0, 0, 0.18) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    0 10px 28px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+}
+
+.glass-card {
+  background-color: rgba(8, 8, 10, 0.36);
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0.01) 50%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-bar {
+  background-color: rgba(10, 10, 12, 0.52);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.01) 55%,
+    rgba(0, 0, 0, 0.18) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 28px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(20px) saturate(120%);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+}
+
+.wm-window[data-default-active="true"] {
+  border-color: var(--accent);
+}
+
+@media (hover: hover) {
+  main:has(.wm-window:hover) .wm-window[data-default-active="true"]:not(:hover) {
+    border-color: rgba(255, 255, 255, 0.11);
+  }
+
+  .wm-window:hover {
+    border-color: var(--accent);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  body {
+    margin: 0;
+    background: var(--wall);
+    color: var(--fg);
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
 }

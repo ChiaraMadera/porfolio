@@ -4,7 +4,7 @@ export function Footer() {
       <p>
         Tip: Ctrl + K abre el buscador y 1…5 cambia de workspace.
       </p>
-      <span className="ml-auto">omarchy · vantablack</span>
+      <span className="ml-auto">Inspirado en Omarchy</span>
     </footer>
   );
 }

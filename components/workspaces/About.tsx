@@ -5,7 +5,6 @@ import { WORKSPACE_IDS } from "@/data/workspaces";
 import type { WorkspaceProps } from "./types";
 
 const INFO: [string, string][] = [
-  ["nombre", profile.name],
   ["rol", profile.role],
   ["stack", profile.mainStack],
   ["título", profile.degree],
@@ -35,9 +34,7 @@ export function About({ goTo }: WorkspaceProps) {
 
           <div className="min-w-0 max-w-full">
             <h1 className="text-2xl font-semibold text-[var(--accent)] sm:text-3xl">
-              {profile.user}
-              <span className="text-[var(--fg)]">@</span>
-              {profile.host}
+              {profile.name}
             </h1>
             <p
               aria-hidden="true"

@@ -21,15 +21,36 @@ export function Stack() {
         active
         className="flex flex-[3_1_480px] flex-col"
       >
-        <div className="flex flex-1 flex-wrap items-center justify-center gap-10 py-6">
+        <ul className="flex flex-1 flex-col justify-center gap-3.5 py-2">
           {coreStack.map((tech) => (
-            <TechIcon key={tech.name} tech={tech} size={96} />
+            <li
+              key={tech.name}
+              className="glass-card flex items-center gap-5 rounded-lg border border-[var(--border)] px-5 py-4"
+            >
+              <Image
+                src={tech.icon}
+                alt=""
+                width={52}
+                height={52}
+                className="h-12 w-12 shrink-0 sm:h-[52px] sm:w-[52px]"
+              />
+              <div className="min-w-0">
+                <p className="text-base font-semibold text-[var(--fg)] sm:text-lg">
+                  {tech.name}
+                </p>
+                {tech.detail && (
+                  <p className="mt-0.5 text-xs text-[var(--muted)] sm:text-sm">
+                    {tech.detail}
+                  </p>
+                )}
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </Window>
 
       <Window title="~/stack/también" className="flex flex-[2_1_340px] flex-col">
-        <div className="grid grid-cols-3 gap-x-3 gap-y-6 pb-5 pt-2">
+        <div className="grid flex-1 grid-cols-3 content-center gap-x-3 gap-y-6 pb-5 pt-2">
           {moreStack.map((tech) => (
             <TechIcon key={tech.name} tech={tech} size={48} />
           ))}

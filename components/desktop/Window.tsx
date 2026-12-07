@@ -20,7 +20,7 @@ export function Window({
     <section
       aria-label={title}
       data-default-active={active || undefined}
-      className={`wm-window min-w-0 rounded-[10px] border-2 border-solid bg-[var(--surface)] px-[22px] py-5 text-[var(--fg)] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur-md transition-colors ${className}`}
+      className={`wm-window min-w-0 rounded-xl border border-solid px-[22px] py-5 text-[var(--fg)] transition-colors ${className}`}
     >
       <p className="mb-3.5 text-xs text-[var(--muted)]">{title}</p>
       {children}

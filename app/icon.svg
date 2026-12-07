@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#000000" stroke="#1e1e22" stroke-width="1.5"/>
-  <g fill="#e8912d" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="16" text-anchor="middle">
+  <rect width="32" height="32" rx="6" fill="#08070a" stroke="#24222a" stroke-width="1.5"/>
+  <g fill="#f29bc4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="16" text-anchor="middle">
     <text x="16" y="21.5">CM</text>
   </g>
 </svg>

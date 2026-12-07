@@ -12,7 +12,7 @@ export default function OpenGraphImage() {
         style={{
           width: "100%",
           height: "100%",
-          background: "#000000",
+          background: "#08070a",
           display: "flex",
           padding: 40,
           fontFamily: "monospace",
@@ -21,8 +21,8 @@ export default function OpenGraphImage() {
         <div
           style={{
             flex: 1,
-            background: "#0a0a0a",
-            border: "2px solid #e8912d",
+            background: "#0f0e12",
+            border: "1px solid rgba(242, 155, 196, 0.52)",
             borderRadius: 16,
             padding: "56px 64px",
             display: "flex",
@@ -35,7 +35,7 @@ export default function OpenGraphImage() {
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
-              color: "#888888",
+              color: "#8a8792",
               fontSize: 22,
             }}
           >
@@ -48,14 +48,14 @@ export default function OpenGraphImage() {
               style={{
                 fontSize: 72,
                 fontWeight: 700,
-                color: "#e8912d",
+                color: "#f29bc4",
                 lineHeight: 1.05,
               }}
             >
               {profile.name}
             </div>
-            <div style={{ fontSize: 34, color: "#ededed" }}>{profile.role}</div>
-            <div style={{ fontSize: 26, color: "#f3c37a", marginTop: 4 }}>
+            <div style={{ fontSize: 34, color: "#ecebef" }}>{profile.role}</div>
+            <div style={{ fontSize: 26, color: "#f7c3dc", marginTop: 4 }}>
               {profile.mainStack}
             </div>
           </div>

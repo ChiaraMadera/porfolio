@@ -29,7 +29,7 @@ export function About({ goTo }: WorkspaceProps) {
             width={220}
             height={220}
             preload
-            className="aspect-square w-[160px] shrink-0 rounded-lg border-2 border-[var(--accent)] object-cover sm:w-[220px]"
+            className="aspect-square w-[160px] shrink-0 rounded-xl border border-[var(--accent)]/60 object-cover sm:w-[220px]"
           />
 
           <div className="min-w-0 flex-1 basis-[240px]">
@@ -78,7 +78,7 @@ export function About({ goTo }: WorkspaceProps) {
             <button
               type="button"
               onClick={() => goTo(WORKSPACE_IDS.PROJECTS)}
-              className="min-h-11 rounded-lg bg-[var(--accent)] px-[18px] font-bold text-[var(--bg)]"
+              className="min-h-11 rounded-lg bg-[var(--accent)] px-[18px] font-bold text-[var(--bg)] shadow-[0_0_22px_rgba(242,155,196,0.32)] transition hover:brightness-110"
             >
               Ver proyectos →
             </button>

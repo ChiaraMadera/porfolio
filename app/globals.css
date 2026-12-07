@@ -5,44 +5,51 @@
   --font-mono: var(--font-geist-mono);
 }
 
-/* Negro Geist Dark (estilo Vercel: #000000 / #0a0a0a / #111111) + acento ámbar */
+/* Estética Gentle-Shell: negro ahumado + vidrio limpio + bordes 1px + acento ámbar */
 :root {
-  --wall: #000000;
-  --bg: #0a0a0a;
-  --surface: #0a0a0a;
-  --surface-bar: rgba(10, 10, 10, 0.82);
-  --fg: #ededed;
-  --muted: #888888;
-  --border: #242424;
-  --accent: #e8912d;
-  --blue: #f3c37a;
+  --wall: #08070a;
+  --bg: #0f0e12;
+  --surface: rgba(15, 14, 18, 0.58);
+  --surface-bar: rgba(12, 11, 15, 0.72);
+  --fg: #ecebef;
+  --muted: #8a8792;
+  --border: rgba(255, 255, 255, 0.09);
+  --accent: #f29bc4;
+  --blue: #f7c3dc;
   --green: #4ade80;
   --yellow: #fbbf24;
 }
 
+/* Fondo oscuro orgánico muy sutil (pliegues suaves, sin grilla ni brillos duros) */
 .desktop-wall {
   background-color: var(--wall);
+  background-image:
+    radial-gradient(85% 60% at 15% 20%, rgba(255, 255, 255, 0.045), transparent 60%),
+    radial-gradient(70% 55% at 80% 75%, rgba(242, 155, 196, 0.045), transparent 62%),
+    radial-gradient(60% 70% at 50% 45%, rgba(255, 255, 255, 0.028), transparent 65%);
 }
 
-/* Superficies planas y nítidas estilo Vercel + focus-follows-mouse de Hyprland */
+/* Vidrio ahumado limpio (sin reflejos blancos falsos) + focus-follows-mouse sutil */
 .wm-window {
-  background-color: var(--bg);
+  background-color: var(--surface);
   border-color: var(--border);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
 }
 
 .glass-card {
-  background-color: #111111;
+  background-color: rgba(255, 255, 255, 0.025);
 }
 
 .glass-bar {
   background-color: var(--surface-bar);
   border-color: var(--border);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
 }
 
 .wm-window[data-default-active="true"] {
-  border-color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 52%, transparent);
 }
 
 @media (hover: hover) {
@@ -51,7 +58,7 @@
   }
 
   .wm-window:hover {
-    border-color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 52%, transparent);
   }
 }
 

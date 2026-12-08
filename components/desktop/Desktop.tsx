@@ -56,6 +56,10 @@ export function Desktop() {
     if (window.location.hash !== targetHash) {
       window.location.hash = targetHash;
     }
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
   }, []);
 
   const [launcherOpen, setLauncherOpen] = useState(false);

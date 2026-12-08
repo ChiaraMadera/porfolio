@@ -1,17 +1,19 @@
 export type ProjectDetail = {
   label: string;
   text: string;
+  items?: string[];
 };
 
 export type Project = {
   slug: string;
   name: string;
+  period?: string;
   description: string;
   /** Puntos técnicos cortos que se muestran en la ventana principal */
   details?: ProjectDetail[];
   stack: string[];
   repo: string;
-  /** Texto corto destacado, ej. "218 tests ✓" */
+  /** Texto corto destacado, ej. "200+ tests ✓" */
   badge?: { text: string; tone: "green" | "yellow" };
   /** Ruta en /public, ej. "/projects/sura.png". Si hay video, se usa como poster */
   image?: string;
@@ -25,19 +27,20 @@ export const projects: Project[] = [
   {
     slug: "sura",
     name: "Sura",
+    period: "dic. 2026 – actualidad",
     description:
-      "Lee planos de AutoCAD (DXF) y genera la descripción técnica de la parcela lista para Word.",
+      "Lee planos de AutoCAD (DWG y DXF) y genera la descripción técnica de la parcela, lista para Word. Reemplaza la redacción manual en el Estudio Agrimensura Ing. De Angelis, donde se usa hoy y se sigue ampliando según sus pedidos.",
     details: [
       {
-        label: "contexto",
-        text: "Hecha para uso real en una oficina, reemplazando la redacción manual.",
+        label: "Mi rol",
+        text: "Proyecto individual, de punta a punta: relevé el problema con el estudio, definí requisitos y reglas de negocio, diseñé la arquitectura y desarrollé backend, frontend, pruebas e instalador.",
       },
       {
-        label: "entrega",
-        text: "Decisiones de diseño documentadas con ADRs y empaquetada con instalador propio.",
+        label: "Calidad",
+        text: "Arquitectura hexagonal, pruebas con JUnit 5 y ArchUnit, 9 ADR. Funciona sin internet, no almacena los planos y se instala en Windows sin permisos de administrador.",
       },
     ],
-    stack: ["Java 21", "Spring Boot"],
+    stack: ["Java 21", "Spring Boot", "Apache POI", "JavaScript"],
     repo: "https://github.com/ChiaraMadera/sura",
     badge: { text: "● en desarrollo · en uso", tone: "yellow" },
     video: "/projects/sura.mp4",
@@ -47,50 +50,58 @@ export const projects: Project[] = [
   {
     slug: "allado",
     name: "AlLado",
+    period: "2026 · proyecto académico anual",
     description:
-      "Plataforma que conecta vecinos con profesionales de su zona.",
+      "Plataforma que conecta a vecinos con profesionales de su zona: quien necesita resolver una tarea publica la necesidad y el sistema avisa a los trabajadores que coinciden.",
     details: [
       {
-        label: "equipo",
-        text: "Proyecto de un año trabajado en equipo por sprints con Scrum.",
+        label: "Mi rol",
+        text: "Proyecto en equipo de 4, en 8 sprints con Scrum. Participé en backend, frontend, seguridad y pruebas (Full Stack y QA).",
       },
       {
-        label: "calidad",
-        text: "Lógica de negocio y endpoints cubiertos con pruebas automatizadas.",
+        label: "Calidad",
+        text: "Más de 200 pruebas automáticas en backend (JUnit y MockMvc), pruebas E2E con Playwright, colección de Postman para la API y auditorías de accesibilidad WCAG 2.2.",
       },
     ],
-    stack: ["Spring Boot", "PostgreSQL"],
+    stack: ["Java 21", "Spring Boot", "PostgreSQL", "Next.js", "Playwright"],
     repo: "https://github.com/ChiaraMadera/Proyecto_AlLado",
-    badge: { text: "218 tests ✓", tone: "green" },
     video: "/projects/allado.mp4",
     image: "/projects/allado-poster.jpg",
     imageAlt: "Demo de AlLado: flujo del vecino",
   },
   {
     slug: "agentes-ia",
-    name: "agentes-ia",
+    name: "Agentes-IA",
+    period: "oct. 2026 – nov. 2026",
     description:
-      "App de escritorio para ejecutar agentes de IA locales con Ollama.",
+      "App de escritorio en Java que ejecuta agentes de IA con un modelo local (Ollama): un generador de código y un traductor de textos al español. Nació en el Taller de Agentes de IA de la UPC y la extendí a partir del proyecto base.",
     details: [
       {
-        label: "flujo",
-        text: "Respuestas en streaming, cancelación en vuelo y reintentos sin APIs externas.",
-      },
-      {
-        label: "testing",
-        text: "Comportamiento del cliente y manejo de errores verificados con tests unitarios.",
+        label: "Mi rol",
+        text: "A partir del código del taller, hice:",
+        items: [
+          "Un cliente robusto para el modelo, con validación de respuestas, timeouts, errores propios, reintentos acotados y respuestas en streaming con cancelación.",
+          "Un registro de agentes (AgentType) para sumar agentes nuevos sin tocar el resto.",
+          "Una interfaz Swing renovada con FlatLaf y exportación de resultados.",
+          "Una suite de pruebas con JUnit 5 y documentación de arquitectura y decisiones de diseño.",
+        ],
       },
     ],
-    stack: ["Java 21", "Swing", "JUnit 5"],
+    stack: ["Java 21", "Swing", "Ollama", "JUnit 5"],
     repo: "https://github.com/ChiaraMadera/agentes-ia",
     video: "/projects/agentes-ia.mp4",
     image: "/projects/agentes-ia-poster.jpg",
-    imageAlt: "Demo de agentes-ia corriendo localmente con Ollama",
+    imageAlt: "Demo de Agentes-IA corriendo localmente con Ollama",
   },
 ];
 
 export const hackathon = {
   event: "Hackathon 30X · reto Belo «Banca agéntica»",
   name: "Evolutronia",
+  period: "nov. 2026",
+  description:
+    "Un agente dentro de la billetera Belo que reparte cada ingreso en alcancías y compra con un tope que no puede pasarse, siguiendo las reglas del usuario.",
+  role: "Frontend y experiencia, en equipo. Desarrollé las pantallas en React 19 y TypeScript (agente, compra con veredicto, bandeja de aprobación, finanzas, historial y venta con Belo Pay), la capa de datos con API simulada y las pruebas con Vitest.",
+  stack: ["React 19", "TypeScript", "Vite", "Vitest"],
   repo: "https://github.com/aimcfly/evolutronia",
 };

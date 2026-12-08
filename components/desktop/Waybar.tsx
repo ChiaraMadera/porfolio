@@ -85,7 +85,7 @@ export function Waybar({
           href={profile.links.cv}
           download
           title="Descargar CV en PDF"
-          className="inline-flex h-6 items-center gap-1 rounded border border-[var(--border)] px-2 text-xs text-[var(--fg)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+          className="inline-flex h-6 items-center gap-1 rounded border border-[var(--accent)]/55 bg-[var(--accent)]/15 px-2.5 text-xs font-medium text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--bg)]"
         >
           <span>CV</span>
           <Download aria-hidden="true" className="h-3 w-3" />

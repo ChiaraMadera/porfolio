@@ -83,14 +83,16 @@ function ProjectHeader({
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h2
           className={
-            big ? "text-2xl text-[var(--accent)]" : "text-lg text-[var(--fg)]"
+            big
+              ? "text-2xl text-[var(--accent)]"
+              : "text-lg text-[var(--accent)]"
           }
         >
           {onFocus ? (
             <button
               type="button"
               onClick={onFocus}
-              className="text-left transition-colors hover:text-[var(--accent)]"
+              className="text-left transition-opacity hover:opacity-80"
             >
               {project.name}
             </button>

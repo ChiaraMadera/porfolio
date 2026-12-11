@@ -15,10 +15,13 @@ import {
   getWorkspaceBySlug,
   type WorkspaceId,
 } from "@/data/workspaces";
-import { getProjectPath } from "@/data/projects";
+import { getProjectPath, projects } from "@/data/projects";
 
 function getPath(id: WorkspaceId, subSlug?: string): string {
-  if (id === WORKSPACE_IDS.PROJECTS && subSlug) return getProjectPath(subSlug);
+  // Un proyecto que ya no existe cae en /proyectos, como hacía el sitio con #
+  if (id === WORKSPACE_IDS.PROJECTS && projects.some((p) => p.slug === subSlug)) {
+    return getProjectPath(subSlug!);
+  }
   return getWorkspaceById(id).path;
 }
 
@@ -34,10 +37,16 @@ export function DesktopShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const active = getWorkspaceByPath(pathname).id;
 
+  // También al pegar un link viejo estando ya en "/" (solo cambia el hash)
   useEffect(() => {
     if (pathname !== "/") return;
-    const legacyPath = getLegacyHashPath(window.location.hash);
-    if (legacyPath) router.replace(legacyPath);
+    const redirectLegacyHash = () => {
+      const legacyPath = getLegacyHashPath(window.location.hash);
+      if (legacyPath) router.replace(legacyPath);
+    };
+    redirectLegacyHash();
+    window.addEventListener("hashchange", redirectLegacyHash);
+    return () => window.removeEventListener("hashchange", redirectLegacyHash);
   }, [pathname, router]);
 
   const goTo = useCallback(

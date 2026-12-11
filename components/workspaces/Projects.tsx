@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Maximize2 } from "lucide-react";
 import { Window } from "@/components/desktop/Window";
+import { GitHubIcon } from "@/components/icons/GitHubIcon";
 import {
   getProjectPath,
   hackathon,
@@ -35,19 +36,6 @@ function getStackIcon(tech: string): string | undefined {
     key.startsWith(`${prefix} `),
   );
   return match ? STACK_ICONS[match] : undefined;
-}
-
-function GitHubIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className="h-4 w-4 shrink-0"
-    >
-      <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.58 9.58 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
-    </svg>
-  );
 }
 
 const repoButtonClass =
@@ -181,12 +169,8 @@ function Preview({ project }: { project: Project }) {
       />
     );
   }
-  // Sin captura todavía: espacio reservado
-  return (
-    <div className="flex min-h-[200px] flex-1 items-center justify-center rounded-lg border border-dashed border-[var(--border)] bg-[var(--wall)] p-4 text-center text-[13px] text-[var(--muted)]">
-      [CAPTURA: {project.imageAlt ?? project.name}]
-    </div>
-  );
+  // Sin video ni imagen no se muestra vista previa
+  return null;
 }
 
 function Thumbnail({ project }: { project: Project }) {

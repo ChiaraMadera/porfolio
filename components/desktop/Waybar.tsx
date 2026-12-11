@@ -31,8 +31,8 @@ export function Waybar({
             <button
               type="button"
               onClick={onOpenLauncher}
-              aria-label="Abrir buscador (Ctrl + K)"
-              title="Buscar (Ctrl + K)"
+              aria-label="Abrir buscador (Ctrl/⌘ + K)"
+              title="Buscar (Ctrl/⌘ + K)"
               className="flex h-7 shrink-0 items-center rounded-md px-2 text-[var(--accent)] transition-colors hover:bg-[var(--border)]"
             >
               <LogoMark height={13} />

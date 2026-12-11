@@ -3,23 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy, Download, FileDown, Mail } from "lucide-react";
 import { Window } from "@/components/desktop/Window";
+import { GitHubIcon } from "@/components/icons/GitHubIcon";
 import { profile } from "@/data/profile";
 
 const cardStyle =
   "glass-card flex items-center gap-3.5 rounded-lg border border-[var(--border)] px-4 py-4 text-[var(--fg)] transition-colors hover:border-[var(--accent)]";
-
-function GitHubIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className="h-5 w-5 shrink-0 text-[var(--accent)]"
-    >
-      <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.58 9.58 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
-    </svg>
-  );
-}
 
 function LinkedInIcon() {
   return (
@@ -100,7 +88,6 @@ export function Contact() {
                 type="button"
                 onClick={handleCopyEmail}
                 aria-label="Copiar dirección de email"
-                aria-live="polite"
                 className={`inline-flex h-7 shrink-0 items-center gap-1 rounded border px-2 text-xs transition-colors ${
                   copied
                     ? "border-[var(--green)] text-[var(--green)]"
@@ -119,6 +106,10 @@ export function Contact() {
                   </>
                 )}
               </button>
+              {/* Fuera del botón: si no, su aria-label tapa el aviso y nunca se anuncia */}
+              <span role="status" aria-live="polite" className="sr-only">
+                {copied ? "Email copiado" : ""}
+              </span>
             </li>
 
             <li>
@@ -148,7 +139,7 @@ export function Contact() {
                 title="GitHub"
                 className={cardStyle}
               >
-                <GitHubIcon />
+                <GitHubIcon className="h-5 w-5 shrink-0 text-[var(--accent)]" />
                 <span className="truncate text-sm text-[var(--fg)]">
                   {profile.links.githubHandle}
                 </span>

@@ -44,7 +44,8 @@ export function Contact() {
   }
 
   const availability: { label: string; value: string; highlight?: boolean }[] = [
-    { label: "estado", value: `● ${profile.status}`, highlight: true },
+    { label: "estado", value: `● ${profile.availability}`, highlight: true },
+    { label: "busco", value: profile.seeking },
     { label: "modalidad", value: profile.modality },
     { label: "idiomas", value: profile.languages },
     { label: "zona horaria", value: `${profile.location} (${profile.timezone})` },
@@ -63,8 +64,12 @@ export function Contact() {
               ¿Hablamos?
             </h1>
             <p className="mt-2 font-sans text-[15px] leading-relaxed text-[var(--muted)]">
-              Si tenés una propuesta, una consulta o querés charlar sobre un
-              proyecto, escribime por el canal que prefieras.
+              Busco un puesto{" "}
+              <span className="text-[var(--fg)]">
+                full time como desarrolladora junior, backend o fullstack
+              </span>
+              , con Java y Spring Boot como stack principal. Escribime por el
+              canal que prefieras.
             </p>
           </div>
 
@@ -163,7 +168,7 @@ export function Contact() {
                   className="h-5 w-5 shrink-0 text-[var(--accent)]"
                 />
                 <span className="text-sm text-[var(--fg)]">
-                  Chiara_Madera.pdf
+                  Descargar CV (PDF)
                 </span>
                 <Download
                   aria-hidden="true"

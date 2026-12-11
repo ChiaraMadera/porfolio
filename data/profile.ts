@@ -2,6 +2,8 @@ export const profile = {
   name: "Chiara Madera",
   role: "Fullstack Developer · foco en backend",
   status: "open to work",
+  availability: "Disponible · full time",
+  seeking: "Junior · Backend o Fullstack",
   location: "Córdoba, Argentina",
   timezone: "UTC−3",
   modality: "Remoto · Híbrido (Córdoba)",

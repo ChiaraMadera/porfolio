@@ -62,6 +62,11 @@ export const techGroups: TechGroup[] = [
     ],
   },
   {
+    // Usada en el trabajo final del curso de MediaPila (Express + Mongoose)
+    label: "Otras bases de datos",
+    techs: [{ name: "MongoDB" }],
+  },
+  {
     label: "Escritorio e IA local",
     techs: [{ name: "Swing" }, { name: "Ollama" }],
   },

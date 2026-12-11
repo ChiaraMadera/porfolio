@@ -9,7 +9,6 @@ const INFO: [string, string][] = [
   ["stack", profile.mainStack],
   ["título", profile.degree],
   ["ubicación", profile.location],
-  ["wm", profile.wm],
 ];
 
 const SWATCHES = ["--accent", "--green", "--blue", "--muted", "--fg"];
@@ -18,7 +17,7 @@ export function About({ goTo }: WorkspaceProps) {
   return (
     <>
       <Window
-        title="fastfetch"
+        title="Perfil"
         active
         className="flex min-w-0 flex-[3_1_300px] flex-col md:flex-[3_1_520px]"
       >
@@ -64,11 +63,11 @@ export function About({ goTo }: WorkspaceProps) {
       </Window>
 
       <Window
-        title="nvim ~/sobre-mi.md"
+        title="Sobre mí"
         className="min-w-0 flex-[2_1_280px] md:flex-[2_1_360px]"
       >
         <div className="py-2 sm:py-4">
-          <h2 className="mb-3 text-lg text-[var(--blue)]"># Cómo trabajo</h2>
+          <h2 className="mb-3 text-lg text-[var(--blue)]">Cómo trabajo</h2>
           {profile.about.map((line) => (
             <p key={line} className="mb-3 font-sans text-[15px] leading-relaxed text-[var(--fg)]">
               {line}

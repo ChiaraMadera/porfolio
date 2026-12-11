@@ -258,7 +258,7 @@ export function Projects({ goTo }: WorkspaceProps) {
     <>
       <h1 className="sr-only">Proyectos</h1>
       <Window
-        title={`~/proyectos/${featured.slug}`}
+        title={`Proyecto destacado: ${featured.name}`}
         active
         className="flex min-w-0 flex-[3_1_300px] flex-col gap-3 self-start md:flex-[3_1_520px]"
       >
@@ -295,7 +295,7 @@ export function Projects({ goTo }: WorkspaceProps) {
         {others.map((project) => (
           <Window
             key={project.slug}
-            title={`~/proyectos/${project.slug}`}
+            title={project.name}
             className="flex flex-1 flex-col gap-2"
           >
             <ProjectHeader
@@ -317,7 +317,7 @@ export function Projects({ goTo }: WorkspaceProps) {
         ))}
       </div>
 
-      <Window title="~/hackathons" className="flex flex-[1_1_100%] flex-col gap-3">
+      <Window title="Hackatón · experiencia complementaria" className="flex flex-[1_1_100%] flex-col gap-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
             <h2 className="text-lg text-[var(--fg)]">
@@ -343,6 +343,8 @@ export function Projects({ goTo }: WorkspaceProps) {
         <p className="font-sans text-[15px] leading-relaxed text-[var(--fg)]">
           {hackathon.description}
         </p>
+
+        <p className="text-sm text-[var(--muted)]">{hackathon.context}</p>
 
         <dl className="border-t border-[var(--border)] pt-3 text-sm">
           <div className="flex flex-wrap gap-x-2">

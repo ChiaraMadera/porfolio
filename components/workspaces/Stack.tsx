@@ -17,7 +17,7 @@ export function Stack() {
     <>
       <h1 className="sr-only">Stack tecnológico</h1>
       <Window
-        title="~/stack/principal"
+        title="Stack principal"
         active
         className="flex min-w-0 flex-[3_1_300px] flex-col md:flex-[3_1_480px]"
       >
@@ -50,7 +50,7 @@ export function Stack() {
       </Window>
 
       <Window
-        title="~/stack/también"
+        title="También trabajé con"
         className="flex min-w-0 flex-[2_1_280px] flex-col md:flex-[2_1_340px]"
       >
         <div className="grid grid-cols-3 gap-x-3 gap-y-6 pb-5 pt-2 md:flex-1 md:content-start">

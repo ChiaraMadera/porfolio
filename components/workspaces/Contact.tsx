@@ -100,7 +100,6 @@ export function Contact() {
                 type="button"
                 onClick={handleCopyEmail}
                 aria-label="Copiar dirección de email"
-                aria-live="polite"
                 className={`inline-flex h-7 shrink-0 items-center gap-1 rounded border px-2 text-xs transition-colors ${
                   copied
                     ? "border-[var(--green)] text-[var(--green)]"
@@ -119,6 +118,10 @@ export function Contact() {
                   </>
                 )}
               </button>
+              {/* Fuera del botón: si no, su aria-label tapa el aviso y nunca se anuncia */}
+              <span role="status" aria-live="polite" className="sr-only">
+                {copied ? "Email copiado" : ""}
+              </span>
             </li>
 
             <li>

@@ -27,10 +27,13 @@ export function Launcher({ onClose, goTo }: LauncherProps) {
   const [selected, setSelected] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  // Se guarda al renderizar: el autoFocus del input corre antes que cualquier efecto
+  const [previousFocus] = useState(
+    () => document.activeElement as HTMLElement | null,
+  );
 
   // Escape global + restaurar foco al cerrar
   useEffect(() => {
-    const previousFocus = document.activeElement as HTMLElement | null;
     const handleEscape = (e: globalThis.KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
@@ -42,7 +45,7 @@ export function Launcher({ onClose, goTo }: LauncherProps) {
       window.removeEventListener("keydown", handleEscape);
       previousFocus?.focus?.();
     };
-  }, [onClose]);
+  }, [onClose, previousFocus]);
 
   // Todo lo que se puede buscar sale de data/: si sumás un proyecto, aparece solo
   const items = useMemo<Item[]>(() => {
@@ -158,7 +161,7 @@ export function Launcher({ onClose, goTo }: LauncherProps) {
             onKeyDown={handleInputKeyDown}
             placeholder="Buscá una sección o un proyecto…"
             role="combobox"
-            aria-expanded="true"
+            aria-expanded={results.length > 0}
             aria-controls="launcher-results"
             aria-activedescendant={results[active] ? `launcher-item-${active}` : undefined}
             className="min-h-8 flex-1 bg-transparent text-base focus-visible:outline-none placeholder:text-[var(--muted)]"
@@ -176,24 +179,20 @@ export function Launcher({ onClose, goTo }: LauncherProps) {
 
         <ul id="launcher-results" role="listbox" className="max-h-[50vh] overflow-y-auto p-2">
           {results.map((item, i) => (
+            // El foco queda en el input (aria-activedescendant): la opción no lleva botón adentro
             <li
               key={`${item.hint}-${item.label}`}
               id={`launcher-item-${i}`}
               role="option"
               aria-selected={i === active}
+              onClick={item.run}
+              onMouseEnter={() => setSelected(i)}
+              className={`flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3.5 text-left ${
+                i === active ? "bg-[var(--border)]" : ""
+              }`}
             >
-              <button
-                type="button"
-                tabIndex={-1}
-                onClick={item.run}
-                onMouseEnter={() => setSelected(i)}
-                className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-lg px-3.5 text-left ${
-                  i === active ? "bg-[var(--border)]" : ""
-                }`}
-              >
-                <span>{item.label}</span>
-                <span className="text-xs text-[var(--muted)]">{item.hint}</span>
-              </button>
+              <span>{item.label}</span>
+              <span className="text-xs text-[var(--muted)]">{item.hint}</span>
             </li>
           ))}
         </ul>

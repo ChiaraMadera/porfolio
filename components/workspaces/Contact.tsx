@@ -73,8 +73,9 @@ export function Contact() {
             </p>
           </div>
 
-          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <li className={`${cardStyle} justify-between`}>
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {/* El email ocupa toda la fila para que se lea completo */}
+            <li className={`${cardStyle} justify-between sm:col-span-3`}>
               <a
                 href={`mailto:${profile.links.email}`}
                 aria-label={`Enviar email a ${profile.links.email}`}
@@ -102,12 +103,12 @@ export function Contact() {
                 {copied ? (
                   <>
                     <Check aria-hidden="true" className="h-3.5 w-3.5" />
-                    <span>copiado</span>
+                    <span className="hidden sm:inline">copiado</span>
                   </>
                 ) : (
                   <>
                     <Copy aria-hidden="true" className="h-3.5 w-3.5" />
-                    <span>copiar</span>
+                    <span className="hidden sm:inline">copiar</span>
                   </>
                 )}
               </button>
@@ -168,7 +169,7 @@ export function Contact() {
                   className="h-5 w-5 shrink-0 text-[var(--accent)]"
                 />
                 <span className="text-sm text-[var(--fg)]">
-                  Descargar CV (PDF)
+                  Descargar CV
                 </span>
                 <Download
                   aria-hidden="true"

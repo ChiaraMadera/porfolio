@@ -73,7 +73,11 @@ export function Launcher({ onClose, goTo }: LauncherProps) {
         label: "Descargar CV",
         hint: "pdf",
         run: () => {
-          window.open(profile.links.cv, "_blank", "noopener,noreferrer");
+          // Igual que los demás links del CV: descarga, no pestaña nueva
+          const link = document.createElement("a");
+          link.href = profile.links.cv;
+          link.download = "";
+          link.click();
           onClose();
         },
       },

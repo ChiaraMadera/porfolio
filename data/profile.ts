@@ -1,7 +1,5 @@
 export const profile = {
   name: "Chiara Madera",
-  user: "chiara",
-  host: "omarchy",
   role: "Fullstack Developer · foco en backend",
   status: "open to work",
   location: "Córdoba, Argentina",

@@ -98,11 +98,11 @@ export function Education() {
                   href={course.repo}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={`Proyecto final del curso de ${course.title} en GitHub`}
+                  aria-label={`Proyecto final${course.teamProject ? " en equipo" : ""} del curso ${course.title} en GitHub`}
                   className="mt-2 inline-flex items-center gap-1.5 text-xs text-[var(--accent)] transition-opacity hover:opacity-80"
                 >
                   <GitHubIcon className="h-3.5 w-3.5 shrink-0" />
-                  Proyecto final ↗
+                  {course.teamProject ? "Proyecto final en equipo ↗" : "Proyecto final ↗"}
                 </a>
               )}
             </li>

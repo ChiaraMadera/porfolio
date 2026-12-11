@@ -22,6 +22,8 @@ export type Course = {
   topics?: string[];
   /** Repo del proyecto final en GitHub */
   repo?: string;
+  /** El proyecto final se hizo en equipo (el repo puede ser de otra persona) */
+  teamProject?: boolean;
   /** Fecha de fin (YYYY-MM-DD): desde el día siguiente se muestra como completado */
   endDate?: string;
 };
@@ -69,6 +71,8 @@ export const courses: Course[] = [
     year: "2026",
     status: "done",
     topics: ["HTML", "CSS", "JavaScript", "Proyectos aplicados"],
+    repo: "https://github.com/LourdesGrandotti/TicketAppReact",
+    teamProject: true,
   },
 ];
 

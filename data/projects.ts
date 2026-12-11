@@ -29,7 +29,7 @@ export const projects: Project[] = [
     name: "Sura",
     period: "dic. 2026 – actualidad",
     description:
-      "Lee planos de AutoCAD (DWG y DXF) y genera la descripción técnica de la parcela, lista para Word. Reemplaza la redacción manual en el Estudio Agrimensura Ing. De Angelis, donde se usa hoy y se sigue ampliando según sus pedidos.",
+      "Lee planos de AutoCAD (DWG y DXF) y genera la descripción técnica de la parcela, lista para Word. Reemplaza la redacción manual en el Estudio Agrimensura Ing. De Angelis (Río Tercero, Córdoba): lo que llevaba 1 hora ahora toma 5 minutos. Se usa a diario y se sigue ampliando según sus pedidos.",
     details: [
       {
         label: "Mi rol",

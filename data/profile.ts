@@ -1,3 +1,5 @@
+import type { IconName } from "@/components/icons/featureIcons";
+
 export const profile = {
   name: "Chiara Madera",
   role: "Fullstack Developer · foco en backend",
@@ -11,12 +13,14 @@ export const profile = {
   /** Foto cuadrada en /public, idealmente de 400 × 400 px o más */
   photo: "/me-studio.jpg",
   degree: "Téc. en Desarrollo de Software · Universidad Provincial de Córdoba (UPC)",
+  degreeShort: "Téc. en Desarrollo de Software · UPC",
   mainStack: "Java · Spring Boot · PostgreSQL",
-  about: [
-    "Desarrollé Sura de punta a punta: lee planos de AutoCAD y genera la descripción técnica de la parcela, que antes llevaba 1 hora escribir a mano y ahora sale en 5 minutos. Hoy lo usa a diario un estudio de agrimensura de Río Tercero, Córdoba.",
-    "Mis proyectos son fullstack, pero donde más disfruto es el backend: APIs REST con Spring Boot, modelado de datos y una arquitectura que se pueda probar y mantener.",
-    "La calidad no la dejo para el final: en AlLado sumamos más de 200 pruebas automáticas en backend, además de E2E con Playwright.",
-  ],
+  /** Cifras destacadas de "Sobre mí": value en grande, text como contexto */
+  highlights: [
+    { icon: "timer", value: "1 h → 5 min", text: "por plano con Sura, en uso diario" },
+    { icon: "shield-check", value: "200+", text: "tests automáticos en AlLado" },
+    { icon: "server", text: "Lo que más disfruto: el backend" },
+  ] satisfies { icon: IconName; value?: string; text: string }[],
   links: {
     github: "https://github.com/ChiaraMadera",
     githubHandle: "ChiaraMadera",

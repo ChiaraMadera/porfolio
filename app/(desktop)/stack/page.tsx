@@ -1,10 +1,10 @@
-import { coreStack, moreStack } from "@/data/stack";
+import { coreStack, techGroups } from "@/data/stack";
 import { pageMetadata } from "@/lib/site";
 import { Stack } from "@/components/workspaces/Stack";
 
 export const metadata = pageMetadata({
   title: "Stack",
-  description: `Stack principal: ${coreStack.map((t) => t.name).join(", ")}. También: ${moreStack.map((t) => t.name).join(", ")}.`,
+  description: `Stack principal: ${coreStack.map((t) => t.name).join(", ")}. También: ${techGroups.flatMap((g) => g.techs.map((t) => t.name)).join(", ")}.`,
   path: "/stack",
 });
 

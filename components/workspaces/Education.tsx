@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Window } from "@/components/desktop/Window";
 import { courses, formal } from "@/data/education";
 import { Chip } from "@/components/icons/featureIcons";
+import { GitHubIcon } from "@/components/icons/GitHubIcon";
 import { getProjectPath, projects } from "@/data/projects";
 import { CourseStatusBadge } from "./CourseStatusBadge";
 
@@ -91,6 +92,18 @@ export function Education() {
                   {course.duration && <Chip icon="clock">{course.duration}</Chip>}
                   {course.topics?.map((topic) => <Chip key={topic}>{topic}</Chip>)}
                 </ul>
+              )}
+              {course.repo && (
+                <a
+                  href={course.repo}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Proyecto final${course.teamProject ? " en equipo" : ""} del curso ${course.title} en GitHub`}
+                  className="mt-2 inline-flex items-center gap-1.5 text-xs text-[var(--accent)] transition-opacity hover:opacity-80"
+                >
+                  <GitHubIcon className="h-3.5 w-3.5 shrink-0" />
+                  {course.teamProject ? "Proyecto final en equipo ↗" : "Proyecto final ↗"}
+                </a>
               )}
             </li>
           ))}

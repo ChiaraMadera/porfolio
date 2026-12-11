@@ -20,6 +20,10 @@ export type Course = {
   duration?: string;
   /** Temas principales, cortos: se muestran como chips */
   topics?: string[];
+  /** Repo del proyecto final en GitHub */
+  repo?: string;
+  /** El proyecto final se hizo en equipo (el repo puede ser de otra persona) */
+  teamProject?: boolean;
   /** Fecha de fin (YYYY-MM-DD): desde el día siguiente se muestra como completado */
   endDate?: string;
 };
@@ -43,6 +47,7 @@ export const courses: Course[] = [
     status: "done",
     duration: "10 semanas",
     topics: ["POO", "Colecciones", "Excepciones", "Archivos CSV", "App de consola"],
+    repo: "https://github.com/ChiaraMadera/nexo",
   },
   {
     title: "FullStack",
@@ -51,6 +56,8 @@ export const courses: Course[] = [
     status: "in-progress",
     duration: "16 clases",
     topics: ["Git", "Bootstrap", "Bases de datos", "Node.js + Express", "React", "Agile", "Trabajo final en grupo"],
+    repo: "https://github.com/ChiaraMadera/la-vitrola",
+    teamProject: true,
   },
   {
     title: "Testing",
@@ -65,7 +72,9 @@ export const courses: Course[] = [
     provider: "Fundación MediaPila",
     year: "2026",
     status: "done",
-    topics: ["HTML", "CSS", "JavaScript", "Proyectos aplicados"],
+    topics: ["HTML", "CSS", "JavaScript", "React", "Express", "MongoDB", "Proyectos aplicados"],
+    repo: "https://github.com/LourdesGrandotti/TicketAppReact",
+    teamProject: true,
   },
 ];
 

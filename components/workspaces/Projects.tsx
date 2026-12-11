@@ -28,6 +28,13 @@ const STACK_ICONS: Record<string, string> = {
   "tailwind css": "/icons/tailwindcss.svg",
   playwright: "/icons/playwright.svg",
   postman: "/icons/postman.svg",
+  mongodb: "/icons/mongodb.svg",
+  sqlite: "/icons/sqlite.svg",
+  swing: "/icons/java.svg",
+  ollama: "/icons/ollama.svg",
+  "apache poi": "/icons/apache.svg",
+  vite: "/icons/vite.svg",
+  vitest: "/icons/vitest.svg",
 };
 
 function getStackIcon(tech: string): string | undefined {

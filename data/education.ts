@@ -56,6 +56,8 @@ export const courses: Course[] = [
     status: "in-progress",
     duration: "16 clases",
     topics: ["Git", "Bootstrap", "Bases de datos", "Node.js + Express", "React", "Agile", "Trabajo final en grupo"],
+    repo: "https://github.com/ChiaraMadera/la-vitrola",
+    teamProject: true,
   },
   {
     title: "Testing",

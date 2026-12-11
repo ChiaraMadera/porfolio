@@ -35,14 +35,15 @@ export const projects: Project[] = [
   {
     slug: "sura",
     name: "Sura",
-    period: "dic. 2026 – actualidad",
+    period: "dic. 2026",
     description:
       "Lee planos de AutoCAD (DWG y DXF) y genera la descripción técnica de la parcela, lista para Word. Reemplaza la redacción manual en el Estudio Agrimensura Ing. De Angelis (Río Tercero, Córdoba): lo que llevaba 1 hora ahora toma 5 minutos. Se usa a diario y se sigue ampliando según sus pedidos.",
     summary:
       "Lee planos de AutoCAD y genera la descripción técnica de la parcela, lista para Word.",
     highlights: [
       { icon: "timer", text: "1 h → 5 min", highlight: true },
-      { icon: "user", text: "Individual, de punta a punta" },
+      { icon: "user", text: "Freelance, de punta a punta" },
+      { icon: "clock", text: "Hecho en 2 semanas" },
       { icon: "layers", text: "Arquitectura hexagonal" },
       { icon: "shield-check", text: "JUnit 5 · ArchUnit · 9 ADR" },
       { icon: "wifi-off", text: "Funciona sin internet" },
@@ -52,7 +53,7 @@ export const projects: Project[] = [
       {
         label: "Mi rol",
         icon: "user",
-        text: "Proyecto individual, de punta a punta: relevé el problema con el estudio, definí requisitos y reglas de negocio, diseñé la arquitectura y desarrollé backend, frontend, pruebas e instalador.",
+        text: "Trabajo freelance de punta a punta, hecho en 2 semanas: relevé el problema con el estudio, definí requisitos y reglas de negocio, diseñé la arquitectura y desarrollé backend, frontend, pruebas e instalador.",
       },
       {
         label: "Calidad",
@@ -62,7 +63,7 @@ export const projects: Project[] = [
     ],
     stack: ["Java 21", "Spring Boot", "Apache POI", "JavaScript", "JUnit 5"],
     repo: "https://github.com/ChiaraMadera/sura",
-    badge: { text: "● en desarrollo · en uso", tone: "yellow" },
+    badge: { text: "● freelance · en uso", tone: "green" },
     video: "/projects/sura.mp4",
     image: "/projects/sura-poster.jpg",
     imageAlt: "Sura: plano DXF y descripción generada",

@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { Projects } from "@/components/workspaces/Projects";
 import type { Metadata } from "next";
+import { Projects } from "@/components/workspaces/Projects";
+import { ProjectsSkeleton } from "@/components/workspaces/ProjectsSkeleton";
 import { getProjectPath, projects } from "@/data/projects";
 import { pageMetadata } from "@/lib/site";
 
@@ -22,9 +24,19 @@ export async function generateMetadata({
   });
 }
 
-export default async function ProjectPage({
+// El slug es dato de la URL: se lee dentro de Suspense para que Next pueda
+// reutilizar la misma cáscara de la ruta en todos los links (navegación instantánea)
+export default function ProjectPage({ params }: PageProps<"/proyectos/[slug]">) {
+  return (
+    <Suspense fallback={<ProjectsSkeleton />}>
+      <ProjectFromParams params={params} />
+    </Suspense>
+  );
+}
+
+async function ProjectFromParams({
   params,
-}: PageProps<"/proyectos/[slug]">) {
+}: Pick<PageProps<"/proyectos/[slug]">, "params">) {
   const { slug } = await params;
   if (!projects.some((project) => project.slug === slug)) notFound();
   return <Projects slug={slug} />;

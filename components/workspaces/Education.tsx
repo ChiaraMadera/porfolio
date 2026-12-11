@@ -22,6 +22,7 @@ function FinalProject({ slug }: { slug: string }) {
       </ul>
       <Link
         href={getProjectPath(project.slug)}
+        prefetch
         className="mt-3 inline-flex min-h-8 items-center rounded-md border border-[var(--accent)]/45 bg-[var(--accent)]/10 px-3 text-xs text-[var(--accent)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)]/20"
       >
         Ver proyecto →

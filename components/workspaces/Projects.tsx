@@ -65,6 +65,7 @@ function ProjectHeader({
           {linked ? (
             <Link
               href={getProjectPath(project.slug)}
+              prefetch
               className="text-left transition-opacity hover:opacity-80"
             >
               {project.name}
@@ -121,6 +122,7 @@ function ProjectFooter({
         {linked && (
           <Link
             href={getProjectPath(project.slug)}
+            prefetch
             aria-label={`Ver detalle de ${project.name}`}
             title="Ver detalle"
             className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[var(--accent)]/45 bg-[var(--accent)]/10 text-[var(--accent)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)]/20"
@@ -179,6 +181,7 @@ function Thumbnail({ project }: { project: Project }) {
   return (
     <Link
       href={getProjectPath(project.slug)}
+      prefetch
       aria-label={`Ver demo y detalle de ${project.name}`}
       className="group relative my-1 block w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--wall)] text-left"
     >

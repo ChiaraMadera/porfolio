@@ -1,5 +1,8 @@
+import type { IconName } from "@/components/icons/featureIcons";
+
 export type ProjectDetail = {
   label: string;
+  icon: IconName;
   text: string;
   items?: string[];
 };
@@ -8,7 +11,12 @@ export type Project = {
   slug: string;
   name: string;
   period?: string;
+  /** Texto completo: lo usa la descripción para Google */
   description: string;
+  /** Una línea para mostrar en pantalla */
+  summary: string;
+  /** Datos clave como chips con ícono; highlight los marca en verde */
+  highlights: { icon: IconName; text: string; highlight?: boolean }[];
   /** Puntos técnicos cortos que se muestran en la ventana principal */
   details?: ProjectDetail[];
   stack: string[];
@@ -30,13 +38,25 @@ export const projects: Project[] = [
     period: "dic. 2026 – actualidad",
     description:
       "Lee planos de AutoCAD (DWG y DXF) y genera la descripción técnica de la parcela, lista para Word. Reemplaza la redacción manual en el Estudio Agrimensura Ing. De Angelis (Río Tercero, Córdoba): lo que llevaba 1 hora ahora toma 5 minutos. Se usa a diario y se sigue ampliando según sus pedidos.",
+    summary:
+      "Lee planos de AutoCAD y genera la descripción técnica de la parcela, lista para Word.",
+    highlights: [
+      { icon: "timer", text: "1 h → 5 min", highlight: true },
+      { icon: "user", text: "Individual, de punta a punta" },
+      { icon: "layers", text: "Arquitectura hexagonal" },
+      { icon: "shield-check", text: "JUnit 5 · ArchUnit · 9 ADR" },
+      { icon: "wifi-off", text: "Funciona sin internet" },
+      { icon: "map-pin", text: "En uso en Río Tercero" },
+    ],
     details: [
       {
         label: "Mi rol",
+        icon: "user",
         text: "Proyecto individual, de punta a punta: relevé el problema con el estudio, definí requisitos y reglas de negocio, diseñé la arquitectura y desarrollé backend, frontend, pruebas e instalador.",
       },
       {
         label: "Calidad",
+        icon: "shield-check",
         text: "Arquitectura hexagonal, pruebas con JUnit 5 y ArchUnit, 9 ADR. Funciona sin internet, no almacena los planos y se instala en Windows sin permisos de administrador.",
       },
     ],
@@ -53,13 +73,23 @@ export const projects: Project[] = [
     period: "2026 · proyecto académico anual",
     description:
       "Plataforma que conecta a vecinos con profesionales de su zona: quien necesita resolver una tarea publica la necesidad y el sistema avisa a los trabajadores que coinciden.",
+    summary:
+      "Conecta a vecinos con profesionales de su zona según la tarea que necesitan resolver.",
+    highlights: [
+      { icon: "users", text: "Equipo de 4" },
+      { icon: "repeat", text: "8 sprints con Scrum" },
+      { icon: "shield-check", text: "200+ tests", highlight: true },
+      { icon: "accessibility", text: "WCAG 2.2" },
+    ],
     details: [
       {
         label: "Mi rol",
+        icon: "user",
         text: "Proyecto en equipo de 4, en 8 sprints con Scrum. Participé en backend, frontend, seguridad y pruebas (Full Stack y QA).",
       },
       {
         label: "Calidad",
+        icon: "shield-check",
         text: "Más de 200 pruebas automáticas en backend (JUnit y MockMvc), pruebas E2E con Playwright, colección de Postman para la API y auditorías de accesibilidad WCAG 2.2.",
       },
     ],
@@ -76,9 +106,18 @@ export const projects: Project[] = [
     period: "oct. 2026 – nov. 2026",
     description:
       "App de escritorio en Java que ejecuta agentes de IA con un modelo local (Ollama): un generador de código y un traductor de textos al español. Nació en el Taller de Agentes de IA de la UPC y la extendí a partir del proyecto base.",
+    summary:
+      "App de escritorio en Java que ejecuta agentes de IA con un modelo local (Ollama).",
+    highlights: [
+      { icon: "bot", text: "IA local con Ollama" },
+      { icon: "refresh-cw", text: "Reintentos y streaming" },
+      { icon: "layers", text: "Agentes extensibles" },
+      { icon: "shield-check", text: "JUnit 5" },
+    ],
     details: [
       {
         label: "Mi rol",
+        icon: "user",
         text: "A partir del código del taller, hice:",
         items: [
           "Un cliente robusto para el modelo, con validación de respuestas, timeouts, errores propios, reintentos acotados y respuestas en streaming con cancelación.",

@@ -20,6 +20,8 @@ export type Course = {
   duration?: string;
   /** Temas principales, cortos: se muestran como chips */
   topics?: string[];
+  /** Repo del proyecto final en GitHub */
+  repo?: string;
   /** Fecha de fin (YYYY-MM-DD): desde el día siguiente se muestra como completado */
   endDate?: string;
 };
@@ -43,6 +45,7 @@ export const courses: Course[] = [
     status: "done",
     duration: "10 semanas",
     topics: ["POO", "Colecciones", "Excepciones", "Archivos CSV", "App de consola"],
+    repo: "https://github.com/ChiaraMadera/nexo",
   },
   {
     title: "FullStack",

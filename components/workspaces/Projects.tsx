@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Maximize2 } from "lucide-react";
+import { ChevronDown, Maximize2 } from "lucide-react";
 import { Window } from "@/components/desktop/Window";
 import { GitHubIcon } from "@/components/icons/GitHubIcon";
+import { Chip, FeatureIcon } from "@/components/icons/featureIcons";
 import {
   getProjectPath,
   hackathon,
@@ -64,6 +65,7 @@ function ProjectHeader({
           {linked ? (
             <Link
               href={getProjectPath(project.slug)}
+              prefetch
               className="text-left transition-opacity hover:opacity-80"
             >
               {project.name}
@@ -120,6 +122,7 @@ function ProjectFooter({
         {linked && (
           <Link
             href={getProjectPath(project.slug)}
+            prefetch
             aria-label={`Ver detalle de ${project.name}`}
             title="Ver detalle"
             className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[var(--accent)]/45 bg-[var(--accent)]/10 text-[var(--accent)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)]/20"
@@ -178,6 +181,7 @@ function Thumbnail({ project }: { project: Project }) {
   return (
     <Link
       href={getProjectPath(project.slug)}
+      prefetch
       aria-label={`Ver demo y detalle de ${project.name}`}
       className="group relative my-1 block w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--wall)] text-left"
     >
@@ -219,28 +223,45 @@ export function Projects({ slug }: { slug?: string }) {
         <Preview project={featured} />
         <ProjectHeader project={featured} big />
         <p className="font-sans text-[15px] leading-relaxed">
-          {featured.description}
+          {featured.summary}
         </p>
+        <ul className="flex flex-wrap gap-1.5">
+          {featured.highlights.map((item) => (
+            <Chip key={item.text} icon={item.icon} highlight={item.highlight}>
+              {item.text}
+            </Chip>
+          ))}
+        </ul>
         {featured.details && featured.details.length > 0 && (
-          <dl className="flex flex-col gap-2 border-t border-[var(--border)] pt-3 text-sm">
-            {featured.details.map((item) => (
-              <div key={item.label} className="flex flex-wrap gap-x-2">
-                <dt className="shrink-0 font-mono text-xs leading-6 text-[var(--accent)]">
-                  {item.label}:
-                </dt>
-                <dd className="min-w-0 flex-1 font-sans text-[var(--fg)]">
-                  <p>{item.text}</p>
-                  {item.items && item.items.length > 0 && (
-                    <ul className="mt-1.5 list-disc space-y-1 pl-4 text-[var(--fg)]">
-                      {item.items.map((bullet) => (
-                        <li key={bullet}>{bullet}</li>
-                      ))}
-                    </ul>
-                  )}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <details className="group border-t border-[var(--border)] pt-3 text-sm">
+            <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-xs text-[var(--muted)] transition-colors hover:text-[var(--accent)] [&::-webkit-details-marker]:hidden">
+              <ChevronDown
+                aria-hidden="true"
+                className="h-3.5 w-3.5 transition-transform group-open:rotate-180"
+              />
+              Ver más
+            </summary>
+            <dl className="mt-3 flex flex-col gap-2">
+              {featured.details.map((item) => (
+                <div key={item.label} className="flex gap-x-2.5">
+                  <dt className="mt-1 shrink-0">
+                    <FeatureIcon name={item.icon} />
+                    <span className="sr-only">{item.label}</span>
+                  </dt>
+                  <dd className="min-w-0 flex-1 font-sans text-[var(--fg)]">
+                    <p>{item.text}</p>
+                    {item.items && item.items.length > 0 && (
+                      <ul className="mt-1.5 list-disc space-y-1 pl-4 text-[var(--fg)]">
+                        {item.items.map((bullet) => (
+                          <li key={bullet}>{bullet}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </details>
         )}
         <ProjectFooter project={featured} />
       </Window>
@@ -254,7 +275,7 @@ export function Projects({ slug }: { slug?: string }) {
           >
             <ProjectHeader project={project} linked />
             <p className="line-clamp-2 font-sans text-sm text-[var(--fg)]">
-              {project.description}
+              {project.summary}
             </p>
             <Thumbnail project={project} />
             <ProjectFooter project={project} linked />
@@ -292,9 +313,10 @@ export function Projects({ slug }: { slug?: string }) {
         <p className="text-sm text-[var(--muted)]">{hackathon.context}</p>
 
         <dl className="border-t border-[var(--border)] pt-3 text-sm">
-          <div className="flex flex-wrap gap-x-2">
-            <dt className="shrink-0 font-mono text-xs leading-6 text-[var(--accent)]">
-              Mi rol:
+          <div className="flex gap-x-2.5">
+            <dt className="mt-1 shrink-0">
+              <FeatureIcon name="user" />
+              <span className="sr-only">Mi rol</span>
             </dt>
             <dd className="min-w-0 flex-1 font-sans text-[var(--fg)]">
               {hackathon.role}

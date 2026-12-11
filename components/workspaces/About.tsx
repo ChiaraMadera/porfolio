@@ -3,12 +3,14 @@ import Link from "next/link";
 import { Window } from "@/components/desktop/Window";
 import { profile } from "@/data/profile";
 import { WORKSPACE_IDS, getWorkspaceById } from "@/data/workspaces";
+import { FeatureIcon, type IconName } from "@/components/icons/featureIcons";
 
-const INFO: [string, string][] = [
-  ["rol", profile.role],
-  ["stack", profile.mainStack],
-  ["título", profile.degree],
-  ["ubicación", profile.location],
+// La etiqueta queda solo para lectores de pantalla: a la vista la reemplaza el ícono
+const INFO: { label: string; icon: IconName; value: string }[] = [
+  { label: "Rol", icon: "briefcase", value: profile.role },
+  { label: "Stack", icon: "layers", value: profile.mainStack },
+  { label: "Título", icon: "graduation-cap", value: profile.degreeShort },
+  { label: "Ubicación", icon: "map-pin", value: profile.location },
 ];
 
 const SWATCHES = ["--accent", "--green", "--blue", "--muted", "--fg"];
@@ -42,10 +44,13 @@ export function About() {
               ───────────────────────────────
             </p>
             <dl className="space-y-1.5 text-sm sm:text-[15px]">
-              {INFO.map(([key, value]) => (
-                <div key={key} className="flex flex-wrap gap-x-2">
-                  <dt className="shrink-0 text-[var(--accent)]">{key}:</dt>
-                  <dd className="min-w-0 break-words">{value}</dd>
+              {INFO.map((item) => (
+                <div key={item.label} className="flex items-start gap-2.5">
+                  <dt className="mt-1 shrink-0">
+                    <FeatureIcon name={item.icon} />
+                    <span className="sr-only">{item.label}</span>
+                  </dt>
+                  <dd className="min-w-0 break-words">{item.value}</dd>
                 </div>
               ))}
             </dl>

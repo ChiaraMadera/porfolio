@@ -1,13 +1,15 @@
 import Image from "next/image";
 import { Window } from "@/components/desktop/Window";
+import { FeatureIcon } from "@/components/icons/featureIcons";
 import { coreStack, getUsedIn, techGroups } from "@/data/stack";
 
 function UsedIn({ names }: { names: string[] }) {
   const usedIn = getUsedIn(names);
   if (usedIn.length === 0) return null;
   return (
-    <p className="mt-2 text-xs text-[var(--muted)]">
-      usado en{" "}
+    <p className="mt-2 flex flex-wrap items-center gap-x-1.5 text-xs text-[var(--muted)]">
+      <FeatureIcon name="folder" className="h-3.5 w-3.5 shrink-0 text-[var(--muted)]" />
+      <span className="sr-only">Usado en</span>
       {usedIn.map((name, i) => (
         <span key={name}>
           {i > 0 && " · "}

@@ -72,24 +72,12 @@ export function About() {
         className="min-w-0 flex-[2_1_280px] md:flex-[2_1_360px]"
       >
         <div className="py-2 sm:py-4">
-          <ul className="flex flex-col gap-3.5">
-            {profile.highlights.map((item) => (
-              <li key={item.text} className="flex items-start gap-3">
-                <FeatureIcon
-                  name={item.icon}
-                  className="mt-1 h-5 w-5 shrink-0 text-[var(--green)]"
-                />
-                <p className="font-sans text-[15px] leading-snug text-[var(--muted)]">
-                  {"value" in item && item.value && (
-                    <span className="mr-1.5 font-mono text-xl font-semibold text-[var(--green)]">
-                      {item.value}
-                    </span>
-                  )}
-                  {item.text}
-                </p>
-              </li>
-            ))}
-          </ul>
+          <h2 className="mb-3 text-lg text-[var(--blue)]">Cómo trabajo</h2>
+          {profile.about.map((line) => (
+            <p key={line} className="mb-3 font-sans text-[15px] leading-relaxed text-[var(--fg)]">
+              {line}
+            </p>
+          ))}
           <div className="mt-5 flex flex-wrap gap-2.5">
             <Link
               href={getWorkspaceById(WORKSPACE_IDS.PROJECTS).path}

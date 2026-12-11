@@ -1,20 +1,24 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "motion/react";
 import { Download } from "lucide-react";
 import { profile } from "@/data/profile";
-import { WORKSPACE_IDS, workspaces, type WorkspaceId } from "@/data/workspaces";
+import {
+  WORKSPACE_IDS,
+  getWorkspaceById,
+  workspaces,
+  type WorkspaceId,
+} from "@/data/workspaces";
 import { LogoMark } from "./LogoMark";
 
 type WaybarProps = {
   active: WorkspaceId;
-  onSelect: (id: WorkspaceId) => void;
   onOpenLauncher?: () => void;
 };
 
 export function Waybar({
   active,
-  onSelect,
   onOpenLauncher,
 }: WaybarProps) {
   const activeLabel = workspaces.find((w) => w.id === active)?.label;
@@ -43,10 +47,9 @@ export function Waybar({
         {workspaces.map((w) => {
           const isActive = w.id === active;
           return (
-            <button
+            <Link
               key={w.id}
-              type="button"
-              onClick={() => onSelect(w.id)}
+              href={w.path}
               title={`${w.label} (tecla ${w.id})`}
               aria-label={`${w.label} (tecla ${w.id})`}
               aria-current={isActive ? "page" : undefined}
@@ -71,7 +74,7 @@ export function Waybar({
               >
                 {w.label}
               </span>
-            </button>
+            </Link>
           );
         })}
 
@@ -92,16 +95,15 @@ export function Waybar({
         </a>
 
         {active !== WORKSPACE_IDS.CONTACT && (
-          <button
-            type="button"
-            onClick={() => onSelect(WORKSPACE_IDS.CONTACT)}
+          <Link
+            href={getWorkspaceById(WORKSPACE_IDS.CONTACT).path}
             aria-label={`${profile.status} — ir a Contacto`}
             title={`${profile.status} — ir a Contacto`}
             className="flex shrink-0 items-center gap-1.5 text-[var(--green)] transition-opacity hover:opacity-80"
           >
             <span aria-hidden="true">●</span>
             <span>{profile.status}</span>
-          </button>
+          </Link>
         )}
       </div>
     </header>

@@ -1,8 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Window } from "@/components/desktop/Window";
 import { profile } from "@/data/profile";
-import { WORKSPACE_IDS } from "@/data/workspaces";
-import type { WorkspaceProps } from "./types";
+import { WORKSPACE_IDS, getWorkspaceById } from "@/data/workspaces";
 
 const INFO: [string, string][] = [
   ["rol", profile.role],
@@ -13,7 +13,7 @@ const INFO: [string, string][] = [
 
 const SWATCHES = ["--accent", "--green", "--blue", "--muted", "--fg"];
 
-export function About({ goTo }: WorkspaceProps) {
+export function About() {
   return (
     <>
       <Window
@@ -74,13 +74,12 @@ export function About({ goTo }: WorkspaceProps) {
             </p>
           ))}
           <div className="mt-5 flex flex-wrap gap-2.5">
-            <button
-              type="button"
-              onClick={() => goTo(WORKSPACE_IDS.PROJECTS)}
-              className="min-h-11 rounded-lg bg-[var(--accent)] px-[18px] font-bold text-[var(--bg)] shadow-[0_0_22px_rgba(242,155,196,0.32)] transition hover:brightness-110"
+            <Link
+              href={getWorkspaceById(WORKSPACE_IDS.PROJECTS).path}
+              className="inline-flex min-h-11 items-center rounded-lg bg-[var(--accent)] px-[18px] font-bold text-[var(--bg)] shadow-[0_0_22px_rgba(242,155,196,0.32)] transition hover:brightness-110"
             >
               Ver proyectos →
-            </button>
+            </Link>
             <a
               href={profile.links.cv}
               download

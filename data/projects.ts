@@ -108,3 +108,8 @@ export const hackathon = {
   stack: ["React 19", "TypeScript", "Vite", "Vitest"],
   repo: "https://github.com/aimcfly/evolutronia",
 };
+
+/** El primer proyecto es el destacado por defecto y vive en /proyectos */
+export function getProjectPath(slug: string): string {
+  return slug === projects[0]?.slug ? "/proyectos" : `/proyectos/${slug}`;
+}

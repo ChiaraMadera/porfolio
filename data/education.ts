@@ -72,7 +72,7 @@ export const courses: Course[] = [
     provider: "Fundación MediaPila",
     year: "2026",
     status: "done",
-    topics: ["HTML", "CSS", "JavaScript", "Proyectos aplicados"],
+    topics: ["HTML", "CSS", "JavaScript", "React", "Express", "MongoDB", "Proyectos aplicados"],
     repo: "https://github.com/LourdesGrandotti/TicketAppReact",
     teamProject: true,
   },

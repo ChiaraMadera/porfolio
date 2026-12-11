@@ -62,9 +62,9 @@ export const techGroups: TechGroup[] = [
     ],
   },
   {
-    // Usada en el trabajo final del curso de MediaPila (Express + Mongoose)
+    // MongoDB: trabajo final de MediaPila (Mongoose). SQLite: La Vitrola (curso FullStack)
     label: "Otras bases de datos",
-    techs: [{ name: "MongoDB" }],
+    techs: [{ name: "MongoDB" }, { name: "SQLite" }],
   },
   {
     label: "Escritorio e IA local",

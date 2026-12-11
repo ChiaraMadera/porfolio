@@ -65,6 +65,7 @@ export const projects: Project[] = [
     ],
     stack: ["Java 21", "Spring Boot", "PostgreSQL", "Next.js", "Playwright"],
     repo: "https://github.com/ChiaraMadera/Proyecto_AlLado",
+    badge: { text: "200+ tests ✓", tone: "green" },
     video: "/projects/allado.mp4",
     image: "/projects/allado-poster.jpg",
     imageAlt: "Demo de AlLado: flujo del vecino",
@@ -101,7 +102,14 @@ export const hackathon = {
   period: "nov. 2026",
   description:
     "Un agente dentro de la billetera Belo que reparte cada ingreso en alcancías y compra con un tope que no puede pasarse, siguiendo las reglas del usuario.",
-  role: "Frontend y experiencia, en equipo. Desarrollé las pantallas en React 19 y TypeScript (agente, compra con veredicto, bandeja de aprobación, finanzas, historial y venta con Belo Pay), la capa de datos con API simulada y las pruebas con Vitest.",
+  context:
+    "Experiencia complementaria: en un equipo y con tiempos de hackatón, tomé el frontend de un producto construido alrededor de un agente de IA.",
+  role: "Frontend y experiencia de usuario, en equipo. Desarrollé las pantallas en React 19 y TypeScript (agente, compra con veredicto, bandeja de aprobación, finanzas, historial y venta con Belo Pay), la capa de datos con API simulada y las pruebas con Vitest.",
   stack: ["React 19", "TypeScript", "Vite", "Vitest"],
   repo: "https://github.com/aimcfly/evolutronia",
 };
+
+/** El primer proyecto es el destacado por defecto y vive en /proyectos */
+export function getProjectPath(slug: string): string {
+  return slug === projects[0]?.slug ? "/proyectos" : `/proyectos/${slug}`;
+}

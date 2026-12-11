@@ -6,7 +6,7 @@ export function Education() {
     <>
       <h1 className="sr-only">Formación y cursos</h1>
       <Window
-        title="cat formacion.txt"
+        title="Formación"
         active
         className="flex min-w-0 flex-[3_1_300px] flex-col md:flex-[3_1_520px]"
       >
@@ -32,7 +32,7 @@ export function Education() {
       </Window>
 
       <Window
-        title="ls ~/cursos"
+        title="Cursos"
         className="flex min-w-0 flex-[2_1_280px] flex-col md:flex-[2_1_340px]"
       >
         <ul className="flex flex-col gap-2.5 py-2 sm:py-4">

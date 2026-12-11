@@ -65,7 +65,7 @@ export function Contact() {
   return (
     <>
       <Window
-        title="ls ~/contacto"
+        title="Contacto"
         active
         className="flex min-w-0 flex-[3_1_300px] flex-col md:flex-[3_1_480px]"
       >
@@ -185,7 +185,7 @@ export function Contact() {
       </Window>
 
       <Window
-        title="cat disponibilidad.txt"
+        title="Disponibilidad"
         className="flex min-w-0 flex-[2_1_280px] flex-col md:flex-[2_1_300px]"
       >
         <dl className="flex flex-col gap-4 py-2 text-sm sm:py-4">

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 type WindowProps = {
-  /** Texto chico arriba, tipo "~/proyectos/sura" o "nvim ~/sobre-mi.md" */
+  /** Texto chico arriba, legible para quien visita, tipo "Sobre mí" o "Proyecto destacado: Sura" */
   title: string;
   /** Ventana con foco: borde en color de acento */
   active?: boolean;

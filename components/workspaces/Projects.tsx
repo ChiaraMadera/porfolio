@@ -1,29 +1,13 @@
-"use client";
-
-import { useSyncExternalStore } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Maximize2 } from "lucide-react";
 import { Window } from "@/components/desktop/Window";
-import { hackathon, projects, type Project } from "@/data/projects";
-import { WORKSPACE_IDS } from "@/data/workspaces";
-import type { WorkspaceProps } from "./types";
-
-function subscribeHash(onChange: () => void) {
-  window.addEventListener("hashchange", onChange);
-  return () => window.removeEventListener("hashchange", onChange);
-}
-
-function getProjectSlugSnapshot(): string {
-  const [, subSlug] = window.location.hash.replace(/^#/, "").split("/");
-  if (subSlug && projects.some((p) => p.slug === subSlug)) {
-    return subSlug;
-  }
-  return projects[0]?.slug ?? "";
-}
-
-function getServerProjectSlugSnapshot(): string {
-  return projects[0]?.slug ?? "";
-}
+import {
+  getProjectPath,
+  hackathon,
+  projects,
+  type Project,
+} from "@/data/projects";
 
 const BADGE_COLOR = {
   green: "text-[var(--green)]",
@@ -72,11 +56,12 @@ const repoButtonClass =
 function ProjectHeader({
   project,
   big,
-  onFocus,
+  linked,
 }: {
   project: Project;
   big?: boolean;
-  onFocus?: () => void;
+  /** Si el nombre lleva al detalle del proyecto */
+  linked?: boolean;
 }) {
   return (
     <div className="flex flex-col gap-0.5">
@@ -88,14 +73,13 @@ function ProjectHeader({
               : "text-lg text-[var(--accent)]"
           }
         >
-          {onFocus ? (
-            <button
-              type="button"
-              onClick={onFocus}
+          {linked ? (
+            <Link
+              href={getProjectPath(project.slug)}
               className="text-left transition-opacity hover:opacity-80"
             >
               {project.name}
-            </button>
+            </Link>
           ) : (
             project.name
           )}
@@ -115,10 +99,10 @@ function ProjectHeader({
 
 function ProjectFooter({
   project,
-  onFocus,
+  linked,
 }: {
   project: Project;
-  onFocus?: () => void;
+  linked?: boolean;
 }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
@@ -145,16 +129,15 @@ function ProjectFooter({
         })}
       </ul>
       <div className="flex items-center gap-2">
-        {onFocus && (
-          <button
-            type="button"
-            onClick={onFocus}
+        {linked && (
+          <Link
+            href={getProjectPath(project.slug)}
             aria-label={`Ver detalle de ${project.name}`}
             title="Ver detalle"
             className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[var(--accent)]/45 bg-[var(--accent)]/10 text-[var(--accent)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)]/20"
           >
             <Maximize2 aria-hidden="true" className="h-4 w-4" />
-          </button>
+          </Link>
         )}
         <a
           href={project.repo}
@@ -206,18 +189,11 @@ function Preview({ project }: { project: Project }) {
   );
 }
 
-function Thumbnail({
-  project,
-  onFocus,
-}: {
-  project: Project;
-  onFocus: () => void;
-}) {
+function Thumbnail({ project }: { project: Project }) {
   if (!project.image) return null;
   return (
-    <button
-      type="button"
-      onClick={onFocus}
+    <Link
+      href={getProjectPath(project.slug)}
       aria-label={`Ver demo y detalle de ${project.name}`}
       className="group relative my-1 block w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--wall)] text-left"
     >
@@ -236,29 +212,23 @@ function Thumbnail({
           ▶ demo
         </span>
       )}
-    </button>
+    </Link>
   );
 }
 
-export function Projects({ goTo }: WorkspaceProps) {
-  const activeSlug = useSyncExternalStore(
-    subscribeHash,
-    getProjectSlugSnapshot,
-    getServerProjectSlugSnapshot,
-  );
-
+/** Sin slug muestra destacado el primer proyecto */
+export function Projects({ slug }: { slug?: string }) {
   const featured =
-    projects.find((project) => project.slug === activeSlug) ?? projects[0];
+    projects.find((project) => project.slug === slug) ?? projects[0];
   if (!featured) return null;
 
   const others = projects.filter((project) => project.slug !== featured.slug);
-  const focusProject = (slug: string) => goTo(WORKSPACE_IDS.PROJECTS, slug);
 
   return (
     <>
       <h1 className="sr-only">Proyectos</h1>
       <Window
-        title={`~/proyectos/${featured.slug}`}
+        title={`Proyecto destacado: ${featured.name}`}
         active
         className="flex min-w-0 flex-[3_1_300px] flex-col gap-3 self-start md:flex-[3_1_520px]"
       >
@@ -295,29 +265,20 @@ export function Projects({ goTo }: WorkspaceProps) {
         {others.map((project) => (
           <Window
             key={project.slug}
-            title={`~/proyectos/${project.slug}`}
+            title={project.name}
             className="flex flex-1 flex-col gap-2"
           >
-            <ProjectHeader
-              project={project}
-              onFocus={() => focusProject(project.slug)}
-            />
+            <ProjectHeader project={project} linked />
             <p className="line-clamp-2 font-sans text-sm text-[var(--fg)]">
               {project.description}
             </p>
-            <Thumbnail
-              project={project}
-              onFocus={() => focusProject(project.slug)}
-            />
-            <ProjectFooter
-              project={project}
-              onFocus={() => focusProject(project.slug)}
-            />
+            <Thumbnail project={project} />
+            <ProjectFooter project={project} linked />
           </Window>
         ))}
       </div>
 
-      <Window title="~/hackathons" className="flex flex-[1_1_100%] flex-col gap-3">
+      <Window title="Hackatón · experiencia complementaria" className="flex flex-[1_1_100%] flex-col gap-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
             <h2 className="text-lg text-[var(--fg)]">
@@ -343,6 +304,8 @@ export function Projects({ goTo }: WorkspaceProps) {
         <p className="font-sans text-[15px] leading-relaxed text-[var(--fg)]">
           {hackathon.description}
         </p>
+
+        <p className="text-sm text-[var(--muted)]">{hackathon.context}</p>
 
         <dl className="border-t border-[var(--border)] pt-3 text-sm">
           <div className="flex flex-wrap gap-x-2">

@@ -1,14 +1,20 @@
 import Image from "next/image";
 import { Window } from "@/components/desktop/Window";
-import { coreStack, learning, moreStack, type Tech } from "@/data/stack";
+import { coreStack, getUsedIn, techGroups } from "@/data/stack";
 
-function TechIcon({ tech, size }: { tech: Tech; size: number }) {
+function UsedIn({ names }: { names: string[] }) {
+  const usedIn = getUsedIn(names);
+  if (usedIn.length === 0) return null;
   return (
-    <figure className="flex flex-col items-center gap-2">
-      {/* alt vacío: el nombre ya está escrito debajo */}
-      <Image src={tech.icon} alt="" width={size} height={size} />
-      <figcaption className="text-xs text-[var(--muted)]">{tech.name}</figcaption>
-    </figure>
+    <p className="mt-2 text-xs text-[var(--muted)]">
+      usado en{" "}
+      {usedIn.map((name, i) => (
+        <span key={name}>
+          {i > 0 && " · "}
+          <span className="text-[var(--accent)]">{name}</span>
+        </span>
+      ))}
+    </p>
   );
 }
 
@@ -25,8 +31,9 @@ export function Stack() {
           {coreStack.map((tech) => (
             <li
               key={tech.name}
-              className="flex items-center gap-4 py-5 first:pt-2 last:pb-2 sm:gap-5 sm:py-6"
+              className="flex items-start gap-4 py-5 first:pt-2 last:pb-2 sm:gap-5 sm:py-6"
             >
+              {/* alt vacío: el nombre ya está escrito al lado */}
               <Image
                 src={tech.icon}
                 alt=""
@@ -38,11 +45,10 @@ export function Stack() {
                 <p className="text-lg font-semibold text-[var(--fg)] sm:text-xl">
                   {tech.name}
                 </p>
-                {tech.detail && (
-                  <p className="mt-1 font-sans text-sm text-[var(--muted)]">
-                    {tech.detail}
-                  </p>
-                )}
+                <p className="mt-1 font-sans text-sm text-[var(--muted)]">
+                  {tech.detail}
+                </p>
+                <UsedIn names={tech.uses} />
               </div>
             </li>
           ))}
@@ -53,18 +59,38 @@ export function Stack() {
         title="También trabajé con"
         className="flex min-w-0 flex-[2_1_280px] flex-col md:flex-[2_1_340px]"
       >
-        <div className="grid grid-cols-3 gap-x-3 gap-y-6 pb-5 pt-2 md:flex-1 md:content-start">
-          {moreStack.map((tech) => (
-            <TechIcon key={tech.name} tech={tech} size={44} />
+        <div className="flex flex-col divide-y divide-[var(--border)]">
+          {techGroups.map((group) => (
+            <section key={group.label} className="py-3.5 first:pt-1">
+              <h2 className="text-xs text-[var(--accent)]">{group.label}</h2>
+              {group.detail && (
+                <p className="mt-0.5 font-sans text-sm text-[var(--muted)]">
+                  {group.detail}
+                </p>
+              )}
+              <ul className="mt-2 flex flex-wrap gap-1.5">
+                {group.techs.map((tech) => (
+                  <li
+                    key={tech.name}
+                    className="glass-card inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] px-2 py-0.5 text-xs text-[var(--fg)]"
+                  >
+                    {tech.icon && (
+                      <Image
+                        src={tech.icon}
+                        alt=""
+                        width={14}
+                        height={14}
+                        className="h-3.5 w-3.5 shrink-0"
+                      />
+                    )}
+                    {tech.name}
+                  </li>
+                ))}
+              </ul>
+              <UsedIn names={group.techs.map((tech) => tech.name)} />
+            </section>
           ))}
         </div>
-        <p className="mt-auto flex flex-wrap items-center gap-2.5 border-t border-[var(--border)] pt-3.5 text-[13px]">
-          <span className="text-[var(--yellow)]">aprendiendo →</span>
-          <Image src={learning.tech.icon} alt="" width={28} height={28} />
-          <span className="font-sans text-[var(--muted)]">
-            {learning.tech.name} — {learning.note}
-          </span>
-        </p>
       </Window>
     </>
   );

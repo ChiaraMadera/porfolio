@@ -1,42 +1,96 @@
+import { hackathon, projects } from "./projects";
+
 export type Tech = {
   name: string;
   /** Ruta en /public/icons */
-  icon: string;
-  /** Detalle técnico corto para los pilares principales */
-  detail?: string;
+  icon?: string;
 };
 
-export const coreStack: Tech[] = [
+export type CoreTech = {
+  name: string;
+  /** Ruta en /public/icons */
+  icon: string;
+  /** Detalle técnico corto */
+  detail: string;
+  /** Nombres del stack de los proyectos que cuentan como uso, ej. "Java" cuenta "Java 21" */
+  uses: string[];
+};
+
+export type TechGroup = {
+  label: string;
+  detail?: string;
+  techs: Tech[];
+};
+
+export const coreStack: CoreTech[] = [
   {
     name: "Java",
     icon: "/icons/java.svg",
     detail: "Java 21 · POO, arquitectura hexagonal, Maven",
+    uses: ["Java"],
   },
   {
     name: "Spring Boot",
     icon: "/icons/spring.svg",
     detail: "APIs REST, Spring Security, JWT, JPA/Hibernate",
+    uses: ["Spring Boot"],
   },
   {
     name: "PostgreSQL",
     icon: "/icons/postgresql.svg",
     detail: "Modelado relacional, JPQL y migraciones con Flyway",
+    uses: ["PostgreSQL"],
+  },
+  {
+    name: "Testing y calidad",
+    icon: "/icons/testing.svg",
+    detail: "JUnit 5, MockMvc, ArchUnit y Playwright. Auditorías de accesibilidad WCAG 2.2.",
+    uses: ["JUnit", "Playwright", "Vitest"],
   },
 ];
 
-export const moreStack: Tech[] = [
-  { name: "TypeScript", icon: "/icons/typescript.svg" },
-  { name: "JavaScript", icon: "/icons/javascript.svg" },
-  { name: "React", icon: "/icons/react.svg" },
-  { name: "Next.js", icon: "/icons/nextjs.svg" },
-  { name: "Tailwind CSS", icon: "/icons/tailwindcss.svg" },
-  { name: "JUnit 5", icon: "/icons/junit.svg" },
-  { name: "Playwright", icon: "/icons/playwright.svg" },
-  { name: "Postman", icon: "/icons/postman.svg" },
-  { name: "Git", icon: "/icons/git.svg" },
+export const techGroups: TechGroup[] = [
+  {
+    label: "Frontend",
+    detail: "Las interfaces de mis proyectos fullstack.",
+    techs: [
+      { name: "React", icon: "/icons/react.svg" },
+      { name: "Next.js", icon: "/icons/nextjs.svg" },
+      { name: "TypeScript", icon: "/icons/typescript.svg" },
+      { name: "JavaScript", icon: "/icons/javascript.svg" },
+      { name: "Tailwind CSS", icon: "/icons/tailwindcss.svg" },
+    ],
+  },
+  {
+    label: "Escritorio e IA local",
+    techs: [{ name: "Swing" }, { name: "Ollama" }],
+  },
+  {
+    label: "Herramientas",
+    techs: [
+      { name: "Postman", icon: "/icons/postman.svg" },
+      { name: "Apache POI" },
+      { name: "Vite" },
+      { name: "Vitest" },
+    ],
+  },
 ];
 
-export const learning = {
-  tech: { name: ".NET", icon: "/icons/dotnet.svg" } satisfies Tech,
-  note: "app propia en desarrollo",
-};
+// Proyectos y hackatón: de acá sale el "usado en", así nunca se desactualiza
+const showcase = [...projects, hackathon];
+
+// "Java" cuenta "Java 21" pero no "JavaScript"
+function matches(entry: string, name: string): boolean {
+  const e = entry.toLowerCase();
+  const n = name.toLowerCase();
+  return e === n || e.startsWith(`${n} `);
+}
+
+/** Nombres de los proyectos que usan alguna de estas tecnologías, en orden */
+export function getUsedIn(names: string[]): string[] {
+  return showcase
+    .filter((item) =>
+      item.stack.some((entry) => names.some((name) => matches(entry, name))),
+    )
+    .map((item) => item.name);
+}

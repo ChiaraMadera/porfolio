@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy, Download, FileDown, Mail } from "lucide-react";
 import { Window } from "@/components/desktop/Window";
 import { GitHubIcon } from "@/components/icons/GitHubIcon";
+import { FeatureIcon, type IconName } from "@/components/icons/featureIcons";
 import { profile } from "@/data/profile";
 
 const cardStyle =
@@ -43,12 +44,18 @@ export function Contact() {
     }
   }
 
-  const availability: { label: string; value: string; highlight?: boolean }[] = [
-    { label: "estado", value: `● ${profile.availability}`, highlight: true },
-    { label: "busco", value: profile.seeking },
-    { label: "modalidad", value: profile.modality },
-    { label: "idiomas", value: profile.languages },
-    { label: "zona horaria", value: `${profile.location} (${profile.timezone})` },
+  // La etiqueta queda para lectores de pantalla: a la vista la reemplaza el ícono
+  const availability: {
+    label: string;
+    icon: IconName;
+    value: string;
+    highlight?: boolean;
+  }[] = [
+    { label: "Estado", icon: "circle-dot", value: profile.availability, highlight: true },
+    { label: "Busco", icon: "target", value: profile.seeking },
+    { label: "Modalidad", icon: "house", value: profile.modality },
+    { label: "Idiomas", icon: "languages", value: profile.languages },
+    { label: "Zona horaria", icon: "clock", value: profile.timezone },
   ];
 
   return (
@@ -189,11 +196,19 @@ export function Contact() {
           {availability.map((item) => (
             <div
               key={item.label}
-              className="border-b border-[var(--border)] pb-3 last:border-b-0 last:pb-0"
+              className="flex items-start gap-3 border-b border-[var(--border)] pb-3 last:border-b-0 last:pb-0"
             >
-              <dt className="text-xs text-[var(--muted)]">{item.label}</dt>
+              <dt className="mt-0.5 shrink-0 sm:mt-1">
+                <FeatureIcon
+                  name={item.icon}
+                  className={`h-4 w-4 shrink-0 ${
+                    item.highlight ? "text-[var(--green)]" : "text-[var(--accent)]"
+                  }`}
+                />
+                <span className="sr-only">{item.label}</span>
+              </dt>
               <dd
-                className={`mt-1 text-sm sm:text-base ${
+                className={`min-w-0 text-sm sm:text-base ${
                   item.highlight
                     ? "font-medium text-[var(--green)]"
                     : "text-[var(--fg)]"

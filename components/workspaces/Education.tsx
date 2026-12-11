@@ -1,30 +1,25 @@
 import Link from "next/link";
 import { Window } from "@/components/desktop/Window";
-import { courses, formal, type FormalEducation } from "@/data/education";
+import { courses, formal } from "@/data/education";
+import { Chip } from "@/components/icons/featureIcons";
 import { getProjectPath, projects } from "@/data/projects";
 import { CourseStatusBadge } from "./CourseStatusBadge";
 
-function FinalProject({
-  finalProject,
-}: {
-  finalProject: NonNullable<FormalEducation["finalProject"]>;
-}) {
-  const project = projects.find((p) => p.slug === finalProject.slug);
+function FinalProject({ slug }: { slug: string }) {
+  const project = projects.find((p) => p.slug === slug);
   if (!project) return null;
-
-  const facts = [
-    finalProject.summary,
-    project.badge?.text.replace(/\s*✓$/, ""),
-    project.stack.join(", "),
-  ].filter(Boolean);
 
   return (
     <div className="mt-5 border-t border-[var(--border)] pt-4">
       <p className="text-xs text-[var(--accent)]">Proyecto final</p>
       <p className="mt-1 text-lg font-semibold text-[var(--fg)]">{project.name}</p>
-      <p className="mt-0.5 font-sans text-sm text-[var(--muted)]">
-        {facts.join(" · ")}
-      </p>
+      <ul className="mt-2 flex flex-wrap gap-1.5">
+        {project.highlights.map((item) => (
+          <Chip key={item.text} icon={item.icon} highlight={item.highlight}>
+            {item.text}
+          </Chip>
+        ))}
+      </ul>
       <Link
         href={getProjectPath(project.slug)}
         className="mt-3 inline-flex min-h-8 items-center rounded-md border border-[var(--accent)]/45 bg-[var(--accent)]/10 px-3 text-xs text-[var(--accent)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)]/20"
@@ -65,7 +60,7 @@ export function Education() {
                 {item.place}
                 {item.location ? ` · ${item.location}` : ""}
               </p>
-              {item.finalProject && <FinalProject finalProject={item.finalProject} />}
+              {item.finalProject && <FinalProject slug={item.finalProject} />}
             </li>
           ))}
         </ul>
@@ -85,10 +80,16 @@ export function Education() {
                 <p className="text-sm font-medium text-[var(--fg)]">{course.title}</p>
                 <CourseStatusBadge course={course} />
               </div>
-              {(course.provider || course.summary) && (
+              {course.provider && (
                 <p className="mt-0.5 font-sans text-xs text-[var(--muted)]">
-                  {[course.provider, course.summary].filter(Boolean).join(" · ")}
+                  {course.provider}
                 </p>
+              )}
+              {(course.duration || course.topics) && (
+                <ul className="mt-2 flex flex-wrap gap-1.5">
+                  {course.duration && <Chip icon="clock">{course.duration}</Chip>}
+                  {course.topics?.map((topic) => <Chip key={topic}>{topic}</Chip>)}
+                </ul>
               )}
             </li>
           ))}

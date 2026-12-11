@@ -5,8 +5,8 @@ export type FormalEducation = {
   location?: string;
   /** Estado del título, ej. "Recibida · título en trámite" */
   status?: string;
-  /** Proyecto final: slug de data/projects.ts y un resumen corto */
-  finalProject?: { slug: string; summary: string };
+  /** Proyecto final: slug de data/projects.ts (sus chips salen de ahí) */
+  finalProject?: string;
 };
 
 export type CourseStatus = "done" | "in-progress";
@@ -16,8 +16,10 @@ export type Course = {
   provider?: string;
   year: string;
   status: CourseStatus;
-  /** Qué cubrió, en una línea */
-  summary?: string;
+  /** Duración, ej. "10 semanas" */
+  duration?: string;
+  /** Temas principales, cortos: se muestran como chips */
+  topics?: string[];
   /** Fecha de fin (YYYY-MM-DD): desde el día siguiente se muestra como completado */
   endDate?: string;
 };
@@ -29,7 +31,7 @@ export const formal: FormalEducation[] = [
     place: "Universidad Provincial de Córdoba",
     location: "Río Tercero",
     status: "Recibida · título en trámite",
-    finalProject: { slug: "allado", summary: "Equipo de 4 · 8 sprints con Scrum" },
+    finalProject: "allado",
   },
 ];
 
@@ -39,24 +41,23 @@ export const courses: Course[] = [
     provider: "CILSA",
     year: "2026",
     status: "done",
-    summary:
-      "10 semanas · POO, colecciones, excepciones y archivos CSV · proyecto integrador: app de consola",
+    duration: "10 semanas",
+    topics: ["POO", "Colecciones", "Excepciones", "Archivos CSV", "App de consola"],
   },
   {
     title: "FullStack",
     provider: "CILSA",
     year: "2026",
     status: "in-progress",
-    summary:
-      "16 clases · Git, Bootstrap, bases de datos, Node.js con Express y React · metodologías ágiles · trabajo final en grupo",
+    duration: "16 clases",
+    topics: ["Git", "Bootstrap", "Bases de datos", "Node.js + Express", "React", "Agile", "Trabajo final en grupo"],
   },
   {
     title: "Testing",
     provider: "Fundación PROEM",
     year: "2026",
     status: "in-progress",
-    summary:
-      "Testing manual · ciclo de vida del software y Scrum · planificación y diseño de casos de prueba, reporte de errores",
+    topics: ["Testing manual", "Ciclo de vida", "Scrum", "Casos de prueba", "Reporte de errores"],
     endDate: "2026-12-16",
   },
   {
@@ -64,7 +65,7 @@ export const courses: Course[] = [
     provider: "Fundación MediaPila",
     year: "2026",
     status: "done",
-    summary: "Bases del front-end: HTML, CSS y JavaScript · proyectos aplicados en cada etapa",
+    topics: ["HTML", "CSS", "JavaScript", "Proyectos aplicados"],
   },
 ];
 

@@ -22,6 +22,8 @@ export type Course = {
   topics?: string[];
   /** Repo del proyecto final en GitHub */
   repo?: string;
+  /** URL del certificado oficial */
+  certificate?: string;
   /** El proyecto final se hizo en equipo (el repo puede ser de otra persona) */
   teamProject?: boolean;
   /** Fecha de fin (YYYY-MM-DD): desde el día siguiente se muestra como completado */
@@ -75,6 +77,14 @@ export const courses: Course[] = [
     topics: ["HTML", "CSS", "JavaScript", "React", "Express", "MongoDB", "Proyectos aplicados"],
     repo: "https://github.com/LourdesGrandotti/TicketAppReact",
     teamProject: true,
+  },
+  {
+    title: "Inglés C1 Avanzado",
+    provider: "EF SET",
+    year: "2026",
+    status: "done",
+    topics: ["CEFR C1 · Avanzado"],
+    certificate: "https://cert.efset.org/es/LFhYkJ",
   },
 ];
 

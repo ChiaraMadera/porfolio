@@ -50,11 +50,19 @@ export function Contact() {
     icon: IconName;
     value: string;
     highlight?: boolean;
+    href?: string;
+    linkLabel?: string;
   }[] = [
     { label: "Estado", icon: "circle-dot", value: profile.availability, highlight: true },
     { label: "Busco", icon: "target", value: profile.seeking },
     { label: "Modalidad", icon: "house", value: profile.modality },
-    { label: "Idiomas", icon: "languages", value: profile.languages },
+    {
+      label: "Idiomas",
+      icon: "languages",
+      value: profile.languages,
+      href: profile.links.efset,
+      linkLabel: "Ver certificado EF SET ↗",
+    },
     { label: "Zona horaria", icon: "clock", value: profile.timezone },
   ];
 
@@ -214,7 +222,17 @@ export function Contact() {
                     : "text-[var(--fg)]"
                 }`}
               >
-                {item.value}
+                <p>{item.value}</p>
+                {item.href && item.linkLabel && (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-1 inline-flex items-center text-xs text-[var(--accent)] transition-opacity hover:opacity-80"
+                  >
+                    {item.linkLabel}
+                  </a>
+                )}
               </dd>
             </div>
           ))}

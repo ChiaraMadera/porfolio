@@ -7,7 +7,7 @@ export const profile = {
   location: "Córdoba, Argentina",
   timezone: "UTC−3",
   modality: "Remoto · Híbrido (Córdoba)",
-  languages: "Español (nativo) · Inglés (básico)",
+  languages: "Español (nativo) · Inglés C1 Avanzado (EF SET)",
   /** Foto cuadrada en /public, idealmente de 400 × 400 px o más */
   photo: "/me-studio.jpg",
   degree: "Téc. en Desarrollo de Software · Universidad Provincial de Córdoba (UPC)",
@@ -24,5 +24,6 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/chiara-madera",
     email: "chiaramadera.jd@gmail.com",
     cv: "/Chiara_Madera.pdf",
+    efset: "https://cert.efset.org/es/LFhYkJ",
   },
 };

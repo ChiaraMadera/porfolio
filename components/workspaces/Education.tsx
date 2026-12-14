@@ -105,17 +105,6 @@ export function Education() {
                   {course.teamProject ? "Proyecto final en equipo ↗" : "Proyecto final ↗"}
                 </a>
               )}
-              {course.certificate && (
-                <a
-                  href={course.certificate}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`Ver certificado de ${course.title}${course.provider ? ` (${course.provider})` : ""}`}
-                  className="mt-2 inline-flex items-center gap-1.5 text-xs text-[var(--accent)] transition-opacity hover:opacity-80"
-                >
-                  Ver certificado ↗
-                </a>
-              )}
             </li>
           ))}
         </ul>

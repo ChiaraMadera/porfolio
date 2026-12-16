@@ -7,12 +7,13 @@
 
 /* Estética Gentle-Shell: negro ahumado + vidrio limpio + bordes 1px + acento rosa */
 :root {
+  color-scheme: dark;
   --wall: #08070a;
   --bg: #0f0e12;
   --surface: rgba(15, 14, 18, 0.58);
   --surface-bar: rgba(12, 11, 15, 0.72);
   --fg: #ecebef;
-  --muted: #8a8792;
+  --muted: #9b98a4;
   --border: rgba(255, 255, 255, 0.09);
   --accent: #f29bc4;
   --blue: #f7c3dc;

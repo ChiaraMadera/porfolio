@@ -36,6 +36,12 @@ export const coreStack: CoreTech[] = [
     uses: ["Spring Boot"],
   },
   {
+    name: "React y Next.js",
+    icon: "/icons/react.svg",
+    detail: "React 19, Next.js y TypeScript · interfaces responsive y accesibles",
+    uses: ["React", "Next.js"],
+  },
+  {
     name: "PostgreSQL",
     icon: "/icons/postgresql.svg",
     detail: "Modelado relacional, JPQL y migraciones con Flyway",
@@ -51,11 +57,8 @@ export const coreStack: CoreTech[] = [
 
 export const techGroups: TechGroup[] = [
   {
-    label: "Frontend",
-    detail: "Las interfaces de mis proyectos fullstack.",
+    label: "Lenguajes y estilos",
     techs: [
-      { name: "React", icon: "/icons/react.svg" },
-      { name: "Next.js", icon: "/icons/nextjs.svg" },
       { name: "TypeScript", icon: "/icons/typescript.svg" },
       { name: "JavaScript", icon: "/icons/javascript.svg" },
       { name: "Tailwind CSS", icon: "/icons/tailwindcss.svg" },

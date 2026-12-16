@@ -12,7 +12,7 @@ const socialImage = {
   url: "/og-image.png",
   width: 1200,
   height: 630,
-  alt: "Chiara Madera — Fullstack Developer con foco en backend",
+  alt: "Chiara Madera — Full Stack Developer Jr",
 };
 
 export const siteDescription = `${profile.role} en ${profile.location}. ${profile.mainStack}.`;

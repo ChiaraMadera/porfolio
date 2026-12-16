@@ -12,7 +12,10 @@ type MobileDockProps = {
   onOpenLauncher?: () => void;
 };
 
-const WORKSPACE_ICONS: Record<WorkspaceId, ComponentType<{ className?: string }>> = {
+const WORKSPACE_ICONS: Record<
+  WorkspaceId,
+  ComponentType<{ className?: string; "aria-hidden"?: boolean }>
+> = {
   [WORKSPACE_IDS.ABOUT]: User,
   [WORKSPACE_IDS.STACK]: Layers,
   [WORKSPACE_IDS.PROJECTS]: Folder,
@@ -71,7 +74,7 @@ export function MobileDock({
                   className="absolute inset-0 rounded-full bg-[var(--accent)]"
                 />
               )}
-              <Icon className="relative z-10 h-5 w-5" />
+              <Icon aria-hidden={true} className="relative z-10 h-5 w-5" />
             </Link>
           );
         })}

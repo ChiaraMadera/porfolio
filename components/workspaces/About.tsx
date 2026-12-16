@@ -72,7 +72,9 @@ export function About() {
         className="min-w-0 flex-[2_1_280px] md:flex-[2_1_360px]"
       >
         <div className="py-2 sm:py-4">
-          <h2 className="mb-3 text-lg text-[var(--blue)]">Cómo trabajo</h2>
+          <h2 className="mb-3 text-lg text-[var(--blue)]">
+            Quién soy y cómo trabajo
+          </h2>
           {profile.about.map((line) => (
             <p key={line} className="mb-3 font-sans text-[15px] leading-relaxed text-[var(--fg)]">
               {line}

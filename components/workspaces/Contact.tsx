@@ -81,10 +81,11 @@ export function Contact() {
             <p className="mt-2 font-sans text-[15px] leading-relaxed text-[var(--muted)]">
               Busco un puesto{" "}
               <span className="text-[var(--fg)]">
-                full time como desarrolladora junior, backend o fullstack
+                full time como desarrolladora junior: full stack, frontend,
+                backend o QA
               </span>
-              , con Java y Spring Boot como stack principal. Escribime por el
-              canal que prefieras.
+              , con Java, Spring Boot, React y Next.js como stack. Escribime por
+              el canal que prefieras.
             </p>
           </div>
 

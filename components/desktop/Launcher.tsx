@@ -145,7 +145,7 @@ export function Launcher({ onClose, goTo }: LauncherProps) {
         onKeyDown={handleDialogKeyDown}
         className="w-full max-w-[560px] overflow-hidden rounded-xl border-2 border-[var(--accent)] bg-[var(--bg)] font-mono text-sm text-[var(--fg)] shadow-2xl"
       >
-        <div className="flex items-center gap-2.5 border-b border-[var(--border)] px-[18px] py-3.5">
+        <div className="flex items-center gap-2.5 border-b border-[var(--border)] px-[18px] py-3.5 transition-colors focus-within:border-[var(--accent)]">
           <span aria-hidden="true" className="text-[var(--accent)]">
             ❯
           </span>
@@ -202,7 +202,7 @@ export function Launcher({ onClose, goTo }: LauncherProps) {
         </ul>
 
         {results.length === 0 && (
-          <p className="px-[22px] pb-4 text-[var(--muted)]">
+          <p role="status" aria-live="polite" className="px-[22px] pb-4 text-[var(--muted)]">
             Sin resultados. Probá con &quot;proyectos&quot; o &quot;cv&quot;.
           </p>
         )}

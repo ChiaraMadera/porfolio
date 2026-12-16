@@ -162,7 +162,7 @@ function Preview({ project }: { project: Project }) {
         preload="metadata"
         poster={project.image}
         aria-label={project.imageAlt ?? project.name}
-        className="max-h-[420px] w-full rounded-lg border border-[var(--border)] bg-[var(--wall)]"
+        className="aspect-video max-h-[420px] w-full rounded-lg border border-[var(--border)] bg-[var(--wall)]"
       >
         <source src={project.video} type="video/mp4" />
       </video>
@@ -222,11 +222,12 @@ export function Projects({ slug }: { slug?: string }) {
   return (
     <>
       <h1 className="sr-only">Proyectos</h1>
-      <Window
-        title={`Proyecto destacado: ${featured.name}`}
-        active
-        className="flex min-w-0 flex-[3_1_300px] flex-col gap-3 self-start md:flex-[3_1_520px]"
-      >
+      <div className="flex min-w-0 flex-[3_1_300px] flex-col gap-2.5 md:flex-[3_1_520px]">
+        <Window
+          title={`Proyecto destacado: ${featured.name}`}
+          active
+          className="flex flex-col gap-3"
+        >
         <Preview project={featured} />
         <ProjectHeader project={featured} big />
         <p className="font-sans text-[15px] leading-relaxed">
@@ -273,24 +274,10 @@ export function Projects({ slug }: { slug?: string }) {
         <ProjectFooter project={featured} />
       </Window>
 
-      <div className="flex min-w-0 flex-[2_1_280px] flex-col gap-2.5 md:flex-[2_1_360px]">
-        {others.map((project) => (
-          <Window
-            key={project.slug}
-            title={project.name}
-            className="flex flex-1 flex-col gap-2"
-          >
-            <ProjectHeader project={project} linked />
-            <p className="line-clamp-2 font-sans text-sm text-[var(--fg)]">
-              {project.summary}
-            </p>
-            <Thumbnail project={project} />
-            <ProjectFooter project={project} linked />
-          </Window>
-        ))}
-      </div>
-
-      <Window title="Hackatón · experiencia complementaria" className="flex flex-[1_1_100%] flex-col gap-3">
+      <Window
+        title="Hackatón · experiencia complementaria"
+        className="flex flex-1 flex-col gap-3"
+      >
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
             <h2 className="text-lg text-[var(--fg)]">
@@ -354,6 +341,24 @@ export function Projects({ slug }: { slug?: string }) {
           })}
         </ul>
       </Window>
+      </div>
+
+      <div className="flex min-w-0 flex-[2_1_280px] flex-col gap-2.5 md:flex-[2_1_360px]">
+        {others.map((project) => (
+          <Window
+            key={project.slug}
+            title={project.name}
+            className="flex flex-1 flex-col gap-2"
+          >
+            <ProjectHeader project={project} linked />
+            <p className="line-clamp-2 font-sans text-sm text-[var(--fg)]">
+              {project.summary}
+            </p>
+            <Thumbnail project={project} />
+            <ProjectFooter project={project} linked />
+          </Window>
+        ))}
+      </div>
     </>
   );
 }

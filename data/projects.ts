@@ -37,7 +37,7 @@ export const projects: Project[] = [
     name: "Sura",
     period: "dic. 2026",
     description:
-      "Lee planos de AutoCAD (DWG y DXF) y genera la descripción técnica de la parcela, lista para Word. Reemplaza la redacción manual en el Estudio Agrimensura Ing. De Angelis (Río Tercero, Córdoba): lo que llevaba 1 hora ahora toma 5 minutos. Se usa a diario y se sigue ampliando según sus pedidos.",
+      "Lee planos de AutoCAD (DWG y DXF) y genera la descripción técnica de la parcela, lista para Word. Reemplaza la redacción manual en el Estudio Agrimensura Ing. De Angelis (Río Tercero, Córdoba): lo que llevaba 1 hora ahora toma 5 minutos. Hoy lo usan y se sigue ampliando según sus pedidos.",
     summary:
       "Lee planos de AutoCAD y genera la descripción técnica de la parcela, lista para Word.",
     highlights: [
@@ -67,6 +67,39 @@ export const projects: Project[] = [
     video: "/projects/sura.mp4",
     image: "/projects/sura-poster.jpg",
     imageAlt: "Sura: plano DXF y descripción generada",
+  },
+  {
+    slug: "la-vitrola",
+    name: "La Vitrola",
+    period: "dic. 2026 · proyecto final del curso FullStack (CILSA)",
+    description:
+      "Tienda virtual de discos de vinilo (vintage y nuevos): catálogo con búsqueda y filtros, carrito con control de stock y checkout por pasos con comprobante imprimible. Proyecto final del curso FullStack de CILSA, en equipo de 3.",
+    summary:
+      "Tienda online de vinilos: catálogo, carrito con control de stock y checkout por pasos.",
+    highlights: [
+      { icon: "users", text: "Equipo de 3" },
+      { icon: "layers", text: "React 19 + Express + SQLite" },
+      { icon: "accessibility", text: "Accesibilidad WCAG AA", highlight: true },
+      { icon: "server", text: "API REST con Swagger" },
+      { icon: "shield-check", text: "Tests de integración" },
+    ],
+    details: [
+      {
+        label: "Mi rol",
+        icon: "user",
+        text: "Me encargué del frontend del carrito y del checkout por pasos (envío, pago, confirmación y comprobante) y de la integración con la API. También sumé cupones validados en el servidor, paginación del catálogo, historial de pedidos con documentación Swagger y tests de integración.",
+      },
+      {
+        label: "Calidad",
+        icon: "shield-check",
+        text: "Accesibilidad WCAG AA (skip link, foco visible, contraste y formularios), SEO con JSON-LD, code splitting con React.lazy y tests de integración con node:test.",
+      },
+    ],
+    stack: ["React 19", "Vite", "Node.js", "Express", "SQLite"],
+    repo: "https://github.com/ChiaraMadera/la-vitrola",
+    video: "/projects/la-vitrola.mp4",
+    image: "/projects/la-vitrola-poster.jpg",
+    imageAlt: "Demo de La Vitrola: catálogo, carrito y checkout por pasos",
   },
   {
     slug: "allado",

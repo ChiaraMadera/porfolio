@@ -14,7 +14,7 @@ export const profile = {
   degreeShort: "Téc. en Desarrollo de Software · UPC",
   mainStack: "Java · Spring Boot · React · Next.js",
   about: [
-    "Soy Full Stack Developer Jr y me recibí en noviembre de 2026. Me gusta construir productos completos: interfaces claras y accesibles con React y Next.js, y APIs y bases de datos con Java, Spring Boot y PostgreSQL.",
+    "Soy Técnica en Desarrollo de Software y construyo productos completos: interfaces claras y accesibles con React y Next.js, y APIs y bases de datos con Java, Spring Boot y PostgreSQL.",
     "Desarrollé Sura como freelance, de punta a punta y en 2 semanas: lee planos de AutoCAD y genera la descripción técnica de la parcela, que antes llevaba 1 hora escribir a mano y ahora sale en 5 minutos. Hoy lo usa un estudio de agrimensura de Río Tercero, Córdoba.",
     "La calidad no la dejo para el final: en AlLado sumamos más de 200 pruebas automáticas en backend, pruebas E2E con Playwright y auditorías de accesibilidad WCAG 2.2.",
   ],

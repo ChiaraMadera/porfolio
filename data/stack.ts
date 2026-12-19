@@ -1,4 +1,4 @@
-import { hackathon, projects } from "./projects";
+import { complementaryProject, projects } from "./projects";
 
 export type Tech = {
   name: string;
@@ -90,8 +90,8 @@ export const techGroups: TechGroup[] = [
   },
 ];
 
-// Proyectos y hackatón: de acá sale el "usado en", así nunca se desactualiza
-const showcase = [...projects, hackathon];
+// Proyectos principales y complementario: de acá sale el "usado en", así nunca se desactualiza
+const showcase = [...projects, complementaryProject];
 
 // "Java" cuenta "Java 21" pero no "JavaScript"
 function matches(entry: string, name: string): boolean {

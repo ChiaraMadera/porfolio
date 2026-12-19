@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, Maximize2 } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Maximize2 } from "lucide-react";
 import { Window } from "@/components/desktop/Window";
 import { GitHubIcon } from "@/components/icons/GitHubIcon";
 import { Chip, FeatureIcon } from "@/components/icons/featureIcons";
 import {
+  complementaryProject,
   getProjectPath,
-  hackathon,
   projects,
   type Project,
 } from "@/data/projects";
@@ -137,6 +137,19 @@ function ProjectFooter({
             <Maximize2 aria-hidden="true" className="h-4 w-4" />
           </Link>
         )}
+        {project.demo && (
+          <a
+            href={project.demo}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Abrir sitio en vivo de ${project.name}`}
+            title={`Abrir ${project.name} en vivo`}
+            className="inline-flex h-8 shrink-0 items-center gap-1 rounded-md border border-[var(--green)]/45 bg-[var(--green)]/10 px-2.5 text-xs font-medium text-[var(--green)] transition-colors hover:border-[var(--green)] hover:bg-[var(--green)]/20"
+          >
+            <span>Demo</span>
+            <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+          </a>
+        )}
         <a
           href={project.repo}
           target="_blank"
@@ -197,7 +210,7 @@ function Thumbnail({ project }: { project: Project }) {
         alt={project.imageAlt ?? project.name}
         width={640}
         height={360}
-        className="aspect-video max-h-[120px] w-full object-cover opacity-85 transition-opacity group-hover:opacity-100"
+        className="aspect-video w-full object-cover opacity-85 transition-opacity group-hover:opacity-100 md:max-h-[120px]"
       />
       {project.video && (
         <span
@@ -222,11 +235,12 @@ export function Projects({ slug }: { slug?: string }) {
   return (
     <>
       <h1 className="sr-only">Proyectos</h1>
-      <div className="flex min-w-0 flex-[3_1_300px] flex-col gap-2.5 md:flex-[3_1_520px]">
+      <div className="grid w-full min-w-0 grid-cols-1 gap-2.5 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:grid-rows-[auto_1fr]">
         <Window
-          title={`Proyecto destacado: ${featured.name}`}
+          title="Proyecto destacado"
+          ariaLabel={`Proyecto destacado: ${featured.name}`}
           active
-          className="flex flex-col gap-3"
+          className="flex flex-col gap-3 md:col-start-1 md:row-start-1"
         >
         <Preview project={featured} />
         <ProjectHeader project={featured} big />
@@ -274,80 +288,12 @@ export function Projects({ slug }: { slug?: string }) {
         <ProjectFooter project={featured} />
       </Window>
 
-      <Window
-        title="Hackatón · experiencia complementaria"
-        className="flex flex-1 flex-col gap-3"
-      >
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <div>
-            <h2 className="text-lg text-[var(--fg)]">
-              <span className="text-[var(--accent)]">+</span> {hackathon.event}{" "}
-              · <span className="text-[var(--accent)]">{hackathon.name}</span>
-            </h2>
-            <p className="mt-0.5 text-xs text-[var(--muted)]">
-              {hackathon.period}
-            </p>
-          </div>
-          <a
-            href={hackathon.repo}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`Ver repositorio de ${hackathon.name} en GitHub`}
-            title={`Ver ${hackathon.name} en GitHub`}
-            className={repoButtonClass}
-          >
-            <GitHubIcon />
-          </a>
-        </div>
-
-        <p className="font-sans text-[15px] leading-relaxed text-[var(--fg)]">
-          {hackathon.description}
-        </p>
-
-        <p className="text-sm text-[var(--muted)]">{hackathon.context}</p>
-
-        <dl className="border-t border-[var(--border)] pt-3 text-sm">
-          <div className="flex gap-x-2.5">
-            <dt className="mt-1 shrink-0">
-              <FeatureIcon name="user" />
-              <span className="sr-only">Mi rol</span>
-            </dt>
-            <dd className="min-w-0 flex-1 font-sans text-[var(--fg)]">
-              {hackathon.role}
-            </dd>
-          </div>
-        </dl>
-
-        <ul className="flex flex-wrap items-center gap-1.5">
-          {hackathon.stack.map((tech) => {
-            const icon = getStackIcon(tech);
-            return (
-              <li
-                key={tech}
-                className="glass-card inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] px-2 py-0.5 text-xs text-[var(--muted)]"
-              >
-                {icon && (
-                  <Image
-                    src={icon}
-                    alt=""
-                    width={14}
-                    height={14}
-                    className="h-3.5 w-3.5 shrink-0"
-                  />
-                )}
-                <span>{tech}</span>
-              </li>
-            );
-          })}
-        </ul>
-      </Window>
-      </div>
-
-      <div className="flex min-w-0 flex-[2_1_280px] flex-col gap-2.5 md:flex-[2_1_360px]">
+      <div className="flex min-w-0 flex-col gap-2.5 md:col-start-2 md:row-span-2 md:row-start-1">
         {others.map((project) => (
           <Window
             key={project.slug}
-            title={project.name}
+            title="Proyecto"
+            ariaLabel={project.name}
             className="flex flex-1 flex-col gap-2"
           >
             <ProjectHeader project={project} linked />
@@ -358,6 +304,109 @@ export function Projects({ slug }: { slug?: string }) {
             <ProjectFooter project={project} linked />
           </Window>
         ))}
+      </div>
+
+      <Window
+        title="Proyecto complementario · landing"
+        className="flex flex-col gap-3 md:col-start-1 md:row-start-2"
+      >
+        <div>
+          <h2 className="text-lg text-[var(--accent)]">
+            {complementaryProject.name}
+          </h2>
+          <p className="mt-0.5 text-xs text-[var(--muted)]">
+            {complementaryProject.period}
+          </p>
+        </div>
+
+        {complementaryProject.image && (
+          <a
+            href={complementaryProject.demo ?? complementaryProject.repo}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Abrir vista previa en vivo de ${complementaryProject.name}`}
+            className="group block overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--wall)]"
+          >
+            <Image
+              src={complementaryProject.image}
+              alt={complementaryProject.imageAlt ?? complementaryProject.name}
+              width={1200}
+              height={750}
+              className="max-h-[220px] w-full object-cover object-top opacity-90 transition-opacity group-hover:opacity-100"
+            />
+          </a>
+        )}
+
+        <p className="font-sans text-[15px] leading-relaxed text-[var(--fg)]">
+          {complementaryProject.description}
+        </p>
+
+        <p className="text-sm text-[var(--muted)]">
+          {complementaryProject.context}
+        </p>
+
+        <dl className="border-t border-[var(--border)] pt-3 text-sm">
+          <div className="flex gap-x-2.5">
+            <dt className="mt-1 shrink-0">
+              <FeatureIcon name="user" />
+              <span className="sr-only">Mi rol</span>
+            </dt>
+            <dd className="min-w-0 flex-1 font-sans text-[var(--fg)]">
+              {complementaryProject.role}
+            </dd>
+          </div>
+        </dl>
+
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-2">
+          <ul className="flex flex-wrap items-center gap-1.5">
+            {complementaryProject.stack.map((tech) => {
+              const icon = getStackIcon(tech);
+              return (
+                <li
+                  key={tech}
+                  className="glass-card inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] px-2 py-0.5 text-xs text-[var(--muted)]"
+                >
+                  {icon && (
+                    <Image
+                      src={icon}
+                      alt=""
+                      width={14}
+                      height={14}
+                      className="h-3.5 w-3.5 shrink-0"
+                    />
+                  )}
+                  <span>{tech}</span>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="flex items-center gap-2">
+            {complementaryProject.demo && (
+              <a
+                href={complementaryProject.demo}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Abrir sitio en vivo de ${complementaryProject.name}`}
+                title={`Abrir ${complementaryProject.name} en vivo`}
+                className="inline-flex h-8 shrink-0 items-center gap-1 rounded-md border border-[var(--green)]/45 bg-[var(--green)]/10 px-2.5 text-xs font-medium text-[var(--green)] transition-colors hover:border-[var(--green)] hover:bg-[var(--green)]/20"
+              >
+                <span>Demo</span>
+                <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+              </a>
+            )}
+            <a
+              href={complementaryProject.repo}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Ver repositorio de ${complementaryProject.name} en GitHub`}
+              title={`Ver ${complementaryProject.name} en GitHub`}
+              className={repoButtonClass}
+            >
+              <GitHubIcon />
+            </a>
+          </div>
+        </div>
+      </Window>
       </div>
     </>
   );

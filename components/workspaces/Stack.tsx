@@ -11,9 +11,13 @@ function UsedIn({ names }: { names: string[] }) {
       <FeatureIcon name="folder" className="h-3.5 w-3.5 shrink-0 text-[var(--muted)]" />
       <span className="sr-only">Usado en</span>
       {usedIn.map((name, i) => (
-        <span key={name}>
-          {i > 0 && " · "}
+        <span key={name} className="whitespace-nowrap">
           <span className="text-[var(--accent)]">{name}</span>
+          {i < usedIn.length - 1 && (
+            <span aria-hidden="true" className="ml-1.5 text-[var(--muted)]">
+              ·
+            </span>
+          )}
         </span>
       ))}
     </p>

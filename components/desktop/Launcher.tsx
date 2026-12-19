@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { motion } from "motion/react";
 import { WORKSPACE_IDS, workspaces, type WorkspaceId } from "@/data/workspaces";
-import { hackathon, projects } from "@/data/projects";
+import { complementaryProject, projects } from "@/data/projects";
 import { profile } from "@/data/profile";
 
 type Item = {
@@ -65,8 +65,8 @@ export function Launcher({ onClose, goTo }: LauncherProps) {
         run: go(WORKSPACE_IDS.PROJECTS, p.slug),
       })),
       {
-        label: hackathon.name,
-        hint: "hackathon",
+        label: complementaryProject.name,
+        hint: "landing",
         run: go(WORKSPACE_IDS.PROJECTS),
       },
       {

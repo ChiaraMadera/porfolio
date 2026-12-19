@@ -21,6 +21,8 @@ export type Project = {
   details?: ProjectDetail[];
   stack: string[];
   repo: string;
+  /** URL del sitio desplegado en vivo, si tiene deploy público */
+  demo?: string;
   /** Texto corto destacado, ej. "200+ tests ✓" */
   badge?: { text: string; tone: "green" | "yellow" };
   /** Ruta en /public, ej. "/projects/sura.png". Si hay video, se usa como poster */
@@ -97,6 +99,7 @@ export const projects: Project[] = [
     ],
     stack: ["React 19", "Vite", "Node.js", "Express", "SQLite"],
     repo: "https://github.com/ChiaraMadera/la-vitrola",
+    demo: "https://la-vitrola.netlify.app/",
     video: "/projects/la-vitrola.mp4",
     image: "/projects/la-vitrola-poster.jpg",
     imageAlt: "Demo de La Vitrola: catálogo, carrito y checkout por pasos",
@@ -169,17 +172,19 @@ export const projects: Project[] = [
   },
 ];
 
-export const hackathon = {
-  event: "Hackathon 30X · reto Belo «Banca agéntica»",
-  name: "Evolutronia",
-  period: "nov. 2026",
+export const complementaryProject = {
+  name: "Linux For Noobs",
+  period: "2026 · migrada a React + TypeScript",
   description:
-    "Un agente dentro de la billetera Belo que reparte cada ingreso en alcancías y compra con un tope que no puede pasarse, siguiendo las reglas del usuario.",
+    "Landing informativa pensada para acercar Linux a personas que vienen de Windows o macOS: definición, ventajas, comparativa de distribuciones y entornos de escritorio.",
   context:
-    "Experiencia complementaria: en un equipo y con tiempos de hackatón, tomé el frontend de un producto construido alrededor de un agente de IA.",
-  role: "Frontend y experiencia de usuario, en equipo. Desarrollé las pantallas en React 19 y TypeScript (agente, compra con veredicto, bandeja de aprobación, finanzas, historial y venta con Belo Pay), la capa de datos con API simulada y las pruebas con Vitest.",
-  stack: ["React 19", "TypeScript", "Vite", "Vitest"],
-  repo: "https://github.com/aimcfly/evolutronia",
+    "Nació en Mujeres Programando Futuro (relevamiento + diseño en Figma) y la migré de HTML/Bootstrap a React 19, TypeScript y Tailwind CSS 4.",
+  role: "Diseño en Figma, arquitectura de contenido desacoplada en TypeScript, accesibilidad WCAG AA/AAA (skip link, foco, contraste y prefers-reduced-motion), pruebas con Vitest + React Testing Library y deploy en Netlify.",
+  stack: ["React 19", "TypeScript", "Tailwind CSS", "Vite", "Vitest"],
+  repo: "https://github.com/ChiaraMadera/linuxfornoobs",
+  demo: "https://linuxfornoobs.netlify.app/",
+  image: "/projects/linuxfornoobs-preview.jpg",
+  imageAlt: "Vista previa de Linux For Noobs: portada y sección ¿Qué es Linux?",
 };
 
 /** El primer proyecto es el destacado por defecto y vive en /proyectos */
